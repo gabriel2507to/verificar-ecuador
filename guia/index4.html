@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guía de Compra Segura | VerifiCar Ecuador</title>
-    <meta name="description" content="Guía completa para comprar autos usados en Cuenca sin riesgos. Aprende sobre gravámenes, multas y prohibiciones de enajenar.">
+    <title>Guía de Compra Segura en Cuenca (2026) | VerifiCar Ecuador</title>
+    <meta name="description" content="Guía práctica para comprar autos usados en Cuenca sin riesgos: gravámenes, multas EMOV, rezagos de matrícula, prohibición de enajenar y traspaso.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <style>
         :root {
             --primary-blue: #1d4099;
+            --accent-gold: #f59e0b;
             --text-dark: #1a1a1a;
             --bg-light: #f4f7f6;
             --white: #ffffff;
@@ -22,84 +23,247 @@
         .logo img { height: 45px; width: auto; display: block; }
 
         /* Contenedor Guía */
-        .container { max-width: 700px; margin: 40px auto; padding: 0 20px; }
-        h1 { color: var(--primary-blue); text-align: center; margin-bottom: 40px; }
+        .container { max-width: 720px; margin: 40px auto; padding: 0 20px; }
         
+        /* Header del artículo */
+        .article-header { text-align: center; margin-bottom: 35px; }
+        .badge-tag { display: inline-block; background: #e0e7ff; color: var(--primary-blue); font-size: 0.85rem; font-weight: 700; padding: 6px 14px; border-radius: 20px; margin-bottom: 12px; }
+        h1 { color: var(--primary-blue); margin: 0 0 10px 0; font-size: 1.8rem; line-height: 1.3; }
+        .reading-time { font-size: 0.85rem; color: #666; }
+
+        /* Bloques */
         .bloque-guia { 
             background: var(--white); 
             padding: 30px; 
             border-radius: 15px; 
             margin-bottom: 25px; 
             border-left: 5px solid var(--primary-blue);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
         }
-        h2 { color: var(--primary-blue); margin-top: 0; font-size: 1.3rem; }
+        h2 { color: var(--primary-blue); margin-top: 0; font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
+        p { text-align: justify; text-justify: inter-word; margin: 10px 0; color: #333; }
         
+        /* Caja Alerta PRO */
+        .caja-alerta {
+            background: #fffbe2;
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        .caja-alerta i { font-size: 1.5rem; color: #d97706; margin-top: 2px; }
+
+        /* Visor interactivo de puntos críticos */
+        .visor-minuta {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+        .visor-minuta-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .visor-minuta-titulo {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .pestanas-clausula {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        @media (max-width: 540px) {
+            .pestanas-clausula { grid-template-columns: 1fr; }
+        }
+        .btn-clausula-minuta {
+            background: #ffffff;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.15s ease;
+        }
+        .btn-clausula-minuta.activa {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border-color: var(--primary-blue);
+        }
+        .detalle-clausula-box {
+            background: #ffffff;
+            border-left: 4px solid var(--primary-blue);
+            border-radius: 0 10px 10px 0;
+            padding: 13px 14px;
+            font-size: 0.89rem;
+            color: #1e293b;
+        }
+        .fila-wa-minuta {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .input-placa-minuta {
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #1a1a1a;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            max-width: 145px;
+            width: 100%;
+        }
+        .link-wa-minuta {
+            color: var(--primary-blue);
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 0.88rem;
+        }
+        .link-wa-minuta:hover { text-decoration: underline; }
+
         .btn-cta { 
             display: block; text-align: center; background: var(--primary-blue); 
             color: white; padding: 18px; border-radius: 12px; 
-            text-decoration: none; font-weight: bold; margin-top: 40px; 
+            text-decoration: none; font-weight: bold; margin-top: 35px; 
+            box-shadow: 0 4px 12px rgba(29, 64, 153, 0.25);
+            transition: transform 0.2s;
         }
+        .btn-cta:hover { transform: translateY(-2px); }
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo"><img src="../img/verifiCarlogo.png" alt="VerifiCar Logo"></div>
+        <div class="logo"><a href="index5.html"><img src="../img/verifiCarlogo.png" alt="VerifiCar Logo"></a></div>
     </nav>
 
     <section class="container">
-        <h1>🛡️ Guía de Compra Segura en Cuenca</h1>
         
- <!-- Destacado de Servicio Independiente (Ataque a la keyword "página privada") -->
-        <div style="background-color: #eef2ff; border-left: 4px solid #1d4099; padding: 10px 14px; margin: 15px 0; border-radius: 0 6px 6px 0; text-align: left;">
-            <p style="margin: 0; color: #1e293b; font-size: 0.9rem; line-height: 1.4;">
-                🔒 <strong style="color: #1d4099;">Servicio de auditoría privada e independiente:</strong> Verificamos registros oficiales para entregarte un reporte consolidado en minutos.
-            </p>
+        <!-- Header con Badges -->
+        <div class="article-header">
+            <span class="badge-tag">🛡️ GUÍA LOCAL CUENCA — EMOV Y COMPRA SEGURA (2026)</span>
+            <h1>Guía de Compra Segura en Cuenca: Gravámenes, Multas EMOV y Matrícula</h1>
+
+            <!-- Destacado de Servicio Independiente -->
+            <div style="background-color: #eef2ff; border-left: 4px solid #1d4099; padding: 10px 14px; margin: 15px 0; border-radius: 0 6px 6px 0; text-align: left;">
+                <p style="margin: 0; color: #1e293b; font-size: 0.9rem; line-height: 1.4;">
+                    🔒 <strong style="color: #1d4099;">Servicio de auditoría privada e independiente:</strong> Verificamos registros oficiales para entregarte un reporte consolidado en minutos.
+                </p>
+            </div>
+            
+            <div class="reading-time">
+                <i class="fa-regular fa-clock"></i> Lectura técnica: 4 minutos | <i class="fa-solid fa-location-dot"></i> Cuenca, Ecuador
+            </div>
         </div>
-        
+
+        <!-- Bloque 1 -->
         <div class="bloque-guia">
-            <h2>1. ¿Qué es un gravamen y por qué me afecta?</h2>
-            <p>Un gravamen es una deuda o medida judicial (como un embargo) sobre el vehículo. Si el auto tiene uno, el Registro de la Propiedad no te permitirá registrar el traspaso a tu nombre. ¡No pagues por un auto que no podrás poner a tu nombre!</p>
+            <h2><i class="fa-solid fa-shield-halved"></i> 1. ¿Qué es un gravamen y cómo afecta al comprar en Cuenca?</h2>
+            <p>Un gravamen es una deuda, prenda, reserva de dominio o medida cautelar (como un embargo) inscrita sobre el vehículo. Si el auto mantiene un gravamen vigente o una prenda no levantada, no podrás transferir ni inscribir el dominio a tu nombre con normalidad. ¡No pagues por un auto que no podrás poner a tu nombre!</p>
+            <p>En la práctica, un caso habitual es un crédito automotriz o prendario pagado hace años cuyo levantamiento nunca se formalizó registralmente. Aunque el vendedor diga que "ya está cancelado", el sistema sigue reflejando la restricción hasta que se registre el oficio correspondiente.</p>
+
+            <!-- Visor interactivo de puntos críticos para compra segura en Cuenca -->
+            <div class="visor-minuta">
+                <div class="visor-minuta-top">
+                    <span class="visor-minuta-titulo"><i class="fa-solid fa-clipboard-check"></i> Revisa antes de cerrar el trato en Cuenca</span>
+                </div>
+
+                <div class="pestanas-clausula">
+                    <button type="button" class="btn-clausula-minuta activa" onclick="seleccionarPuntoMinuta('gravamenes', this)">🔒 Gravámenes y prendas</button>
+                    <button type="button" class="btn-clausula-minuta" onclick="seleccionarPuntoMinuta('fotomultas_emov', this)">🚦 Fotomultas y matrícula</button>
+                    <button type="button" class="btn-clausula-minuta" onclick="seleccionarPuntoMinuta('traspaso_notaria', this)">📄 Traspaso y notaría</button>
+                </div>
+
+                <div id="detalle-clausula-minuta" class="detalle-clausula-box"></div>
+
+                <div class="fila-wa-minuta">
+                    <div style="display:flex; align-items:center; gap:8px; flex:1 1 170px;">
+                        <label for="placa-minuta" style="font-size:0.8rem; font-weight:700; color:#334155;">🔎 Placa:</label>
+                        <input id="placa-minuta" type="text" maxlength="10" placeholder="Ej. AAC-1234" class="input-placa-minuta" oninput="actualizarEnlaceMinuta()">
+                    </div>
+                    <a id="link-wa-minuta" href="#" target="_blank" class="link-wa-minuta">VerifiCar esta placa por WhatsApp →</a>
+                </div>
+            </div>
         </div>
 
+        <!-- Bloque 2 -->
         <div class="bloque-guia">
-            <h2>2. Multas de tránsito: ¿Se heredan?</h2>
-            <p>Sí. En el sistema ecuatoriano, las multas están atadas a la placa y chasis. Si no verificas el historial en la EMOV o ANT antes de cerrar el trato, podrías terminar pagando multas antiguas para poder matricular el vehículo.</p>
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 2. Multas de tránsito y matrícula en Cuenca: ¿Se heredan?</h2>
+            <p>Sí. En el sistema ecuatoriano, las citaciones de tránsito están vinculadas a la placa y los valores pendientes impiden renovar matrícula, aprobar revisión técnica o transferir dominio. Si no verificas el historial en EMOV EP, ANT y entidades competentes antes de cerrar el trato, podrías asumir pagos atrasados o frenar tu trámite.</p>
+            <p>En las revisiones preventivas realizadas en VerifiCar Ecuador, el problema más frecuente frente a los grandes embargos son las <strong>fotomultas locales pendientes</strong> (radares o control urbano) y los <strong>rezagos de matrícula</strong> o valores de años anteriores que aparecen al intentar matricular o transferir.</p>
+
+            <!-- Caja Alerta PRO -->
+            <div class="caja-alerta">
+                <i class="fa-solid fa-gavel"></i>
+                <div style="font-size: 0.9rem; color: #78350f;">
+                    <strong>Regla de oro legal:</strong> Firmar o reconocer firmas en notaría es solo un paso del proceso; el traspaso de dominio requiere completar el trámite en el SRI y la inscripción del cambio de propietario en la entidad de tránsito dentro del plazo legal (30 días desde el reconocimiento de firmas).
+                </div>
+            </div>
         </div>
 
+        <!-- Bloque 3 -->
         <div class="bloque-guia">
-            <h2>3. ¿Qué es la "Prohibición de Enajenar"?</h2>
-            <p>Es una orden judicial que impide que el dueño disponga de su bien. Ninguna notaría legalizará la venta si existe esta restricción. Tal como advierten los <a href="https://verificarecuador.com/" target="_blank" style="color: #1d4099; text-decoration: none; font-weight: 600;">estándares de auditoría de VerifiCar Ecuador</a>, nosotros rastreamos este estado legal para proteger tu inversión.</p>
+            <h2><i class="fa-solid fa-ban"></i> 3. Prohibición de enajenar, coactivas y pasos antes de pagar</h2>
+            <p>La <strong>prohibición de enajenar</strong> es una orden judicial o de autoridad competente que impide que el propietario transfiera o disponga legalmente del vehículo mientras dure la medida. Una prohibición activa o una coactiva —incluso dictada en otro cantón del país— impide avanzar con el traspaso o la matriculación. Tal como advierten los <a href="https://verificarecuador.com/" target="_blank" style="color: #1d4099; text-decoration: none; font-weight: 600;">estándares de auditoría de VerifiCar Ecuador</a>, rastreamos este estado legal para proteger tu inversión.</p>
+            <p>Antes de entregar dinero o cerrar el negocio en Cuenca, confirma: (a) identidad del titular registral y correspondencia de chasis/motor con la matrícula, (b) ausencia de multas, rezagos de matrícula o bloqueos/gravámenes, y (c) acuerdos claros por escrito sobre quién asume cualquier valor o trámite pendiente.</p>
         </div>
 
-    <div style="margin: 40px 0; background: #ffffff; padding: 30px; border-radius: 15px; border: 1px solid #e0e0e0;">
-    <div style="text-align: center; margin-bottom: 20px;">
-        <i class="fa-solid fa-circle-question" style="font-size: 50px; color: #1d4099; margin-bottom: 10px;"></i>
-        <h3 style="color: #1d4099; margin: 0;">Preguntas Frecuentes</h3>
-    </div>
-    
-    <div style="margin-bottom: 20px;">
-        <strong style="color: #1d4099;">¿Es un reporte oficial?</strong>
-        <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em;">Es un análisis profesional y detallado. Consolidamos información pública de los entes reguladores (ANT, SRI, EMOV, Función Judicial) para entregarte un informe consolidado, fácil de leer y listo para tu toma de decisiones.</p>
-    </div>
+        <!-- Preguntas Frecuentes Nivel Pro -->
+        <div style="margin: 40px 0; background: #ffffff; padding: 30px; border-radius: 15px; border: 1px solid #e0e0e0; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+            <div style="text-align: center; margin-bottom: 25px;">
+                <i class="fa-solid fa-circle-question" style="font-size: 45px; color: #1d4099; margin-bottom: 10px;"></i>
+                <h3 style="color: #1d4099; margin: 0;">Preguntas Frecuentes sobre Compra Segura en Cuenca</h3>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <strong style="color: #1d4099;">¿Es un reporte oficial?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Es un análisis profesional y detallado. Consolidamos información pública de los entes reguladores (ANT, SRI, EMOV, GADs, Función Judicial) para entregarte un informe consolidado, fácil de leer y listo para tu toma de decisiones.</p>
+            </div>
 
-    <div style="margin-bottom: 20px;">
-        <strong style="color: #1d4099;">¿Cómo recibo el reporte?</strong>
-        <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em;">Una vez realizado el pago, te enviamos el archivo en formato PDF directamente a tu WhatsApp en menos de 20 minutos.</p>
-    </div>
+            <div style="margin-bottom: 20px;">
+                <strong style="color: #1d4099;">¿Cómo recibo el reporte?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Una vez realizado el pago, te enviamos el archivo en formato PDF directamente a tu WhatsApp en menos de 20 minutos.</p>
+            </div>
 
-    <div>
-        <strong style="color: #1d4099;">¿Qué información necesito enviar?</strong>
-        <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em;">Solo necesitamos el número de placa del vehículo.</p>
-    </div>
-</div>
+            <div style="margin-bottom: 20px;">
+                <strong style="color: #1d4099;">¿Qué información necesito enviar?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Solo necesitamos el número de placa del vehículo.</p>
+            </div>
 
-        <a href="https://wa.me/593992661432?text=Hola,%20Verificar%20Ecuador%20leí%20tu%20guía%20de%20compra%20segura%20y%20necesito%20ayuda%20con%20una%20placa" target="_blank" class="btn-cta">
-        ¿Dudas con un vehículo? VerifíCalo aquí
-    </a>
+            <div>
+                <strong style="color: #1d4099;">¿Por qué revisar antes de ir a la notaría o a la EMOV?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Porque detectar a tiempo una fotomulta pendiente, un rezago de matrícula, una prenda sin cancelar o un bloqueo judicial te permite negociar, exigir regularización o desistir antes de comprometer tu dinero.</p>
+            </div>
+        </div>
 
-        <!-- Firma de Autor o Nota de Edición Oculta colocada debajo del botón -->
+        <!-- Botón CTA -->
+        <a href="https://wa.me/593992661432?text=Hola,%20VerifiCar%20Ecuador,%20leí%20tu%20guía%20de%20compra%20segura%20en%20Cuenca%20y%20necesito%20ayuda%20con%20una%20placa" target="_blank" class="btn-cta">
+            <i class="fa-brands fa-whatsapp" style="margin-right: 8px; font-size: 1.2rem;"></i> ¿Dudas con un vehículo en Cuenca? VerifíCalo aquí
+        </a>
+
+        <!-- Firma de Autor o Nota de Edición -->
         <div style="margin: 25px 0 30px 0; padding: 15px; background: #f8fafc; border-left: 4px solid #1d4099; border-radius: 0 8px 8px 0; font-size: 0.85em; color: #64748b;">
             <p style="margin: 0; text-align: left;">
                 <i class="fa-solid fa-pen-nib" style="color: #1d4099; margin-right: 5px;"></i>
@@ -109,44 +273,39 @@
             </p>
         </div>
 
-    <div style="margin-top: 30px; text-align: center;">
-            <a href="index5.html" style="color: var(--primary-blue); font-weight: 600; text-decoration: none;"><i class="fa-solid fa-arrow-left"></i> Volver a Artículos y Guías</a>
-        </div>
-
- <footer style="width: 100%; padding: 60px 20px; color: #555; font-size: 0.95em; border-top: 3px solid #1d4099; margin-top: 60px; background-color: #f4f4f4; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box;">
-    <div style="width: 100%; max-width: 600px;">
-        <p style="margin: 0 0 15px 0; font-size: 1.2em; color: #1a1a1a;"><strong>VerifiCar | Ecuador</strong></p>
-        <p style="margin: 0 0 20px 0;">Reportes vehiculares confiables.</p>
-        <p style="margin: 10px 0;">¿Consultas? Escríbenos a: <br>
-            <a href="mailto:contacto@verificarecuador.com" style="color: #1d4099; font-weight: bold; text-decoration: none; font-size: 1.1em;">contacto@verificarecuador.com</a>
-        </p>
-        <p style="margin: 25px 0; color: #777; line-height: 1.6; padding: 0 20px;">
-            <i class="fa-solid fa-lock" style="margin-right: 8px;"></i>Protegemos tu privacidad: Toda la información proporcionada es confidencial y utilizada exclusivamente para la gestión de tu reporte.
-        </p>
-        <div style="margin: 20px 0;">
-            <a href="https://www.facebook.com/VerifiCarEcuador/" title="Visítanos en Facebook" style="text-decoration: none; color: #1877F2; display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; background: #fff; border-radius: 50px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
-                <i class="fa-brands fa-facebook" style="font-size: 1.5rem;"></i>
-                <span style="font-weight: bold; color: #1d4099;">VerifiCarEcuador</span>
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="index5.html" style="color: var(--primary-blue); font-weight: 600; text-decoration: none;">
+                <i class="fa-solid fa-arrow-left"></i> Volver a Artículos y Guías
             </a>
         </div>
-        
-        <p style="margin-top: 30px; font-size: 0.8em; color: #777; line-height: 1.4; text-align: justify; border-top: 1px solid #ddd; padding-top: 20px;">
-            <strong>Aviso Legal:</strong> Este documento es de carácter informativo y ha sido compilado a partir de las bases de datos públicas de acceso libre del SRI, ANT y municipios a la fecha y hora de su emisión. VerifiCar Ecuador no se responsabiliza por modificaciones posteriores en los registros institucionales, la validez de los contratos de compraventa, ni por el estado mecánico oculto del vehículo. El uso de esta información es responsabilidad exclusiva del usuario.
-        </p>
+    </section>
 
-        <!-- Protección de Propiedad Intelectual y Código INGENIOS -->
-        <p style="margin-top: 15px; font-size: 0.78em; color: #888; line-height: 1.4; text-align: justify;">
-            Todo el contenido, código, guías técnicas, artículos y estructura legal están protegidos bajo la Ley de Propiedad Intelectual del Ecuador. Queda prohibida la reproducción parcial o total, copia o extracción no autorizada de estos contenidos. El plagio o uso no autorizado en otros dominios será objeto de acciones legales ante el SENADI y denuncias de infracción de derechos de autor (DMCA / baja de dominio).
-        </p>
+    <footer style="width: 100%; padding: 50px 20px; color: #555; font-size: 0.95em; border-top: 3px solid #1d4099; margin-top: 60px; background-color: #f4f4f4; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box;">
+        <div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <p style="margin: 0 0 10px 0; font-size: 1.2em; color: #1a1a1a; text-align: center; width: 100%;"><strong>VerifiCar | Ecuador</strong></p>
+            <p style="margin: 0 0 20px 0; text-align: center; width: 100%;">Reportes vehiculares confiables.</p>
+            
+            <p style="margin: 10px 0; text-align: center; width: 100%;">¿Consultas? Escríbenos a: <br><a href="mailto:contacto@verificarecuador.com" style="color: #1d4099; font-weight: bold; text-decoration: none; font-size: 1.1em;">contacto@verificarecuador.com</a></p>
+            
+            <p style="margin: 20px 0 10px 0; color: #777; line-height: 1.6; padding: 0 10px; text-align: center; width: 100%;"><i class="fa-solid fa-lock" style="margin-right: 8px;"></i>Protegemos tu privacidad: Toda la información proporcionada es confidencial.</p>
+            
+            <!-- Texto de Protección Legal / Propiedad Intelectual -->
+            <p style="margin: 10px 0; font-size: 0.78em; color: #888; line-height: 1.4; padding: 0 10px; text-align: center; width: 100%;">
+                Todo el contenido, código, guías técnicas, artículos y estructura legal están protegidos bajo la Ley de Propiedad Intelectual del Ecuador. Queda prohibida la reproducción parcial o total, copia o extracción no autorizada de estos contenidos. El plagio o uso no autorizado en otros dominios será objeto de acciones legales ante el SENADI y denuncias de infracción de derechos de autor (DMCA / baja de dominio).
+            </p>
 
-        <p style="margin-top: 20px; font-size: 0.85em; color: #999;">&copy; 2026 VerifiCar Ecuador. Todos los derechos reservados.</p>
-        
-        <p style="margin-top: 5px; font-size: 0.8em; color: #aaa;"><i class="fa-solid fa-location-dot" style="color: #e53e3e; margin-right: 4px;"></i> Operado desde Cuenca, Ecuador</p>
-    </div>
-</footer>
+            <div style="margin: 20px 0; display: flex; justify-content: center; width: 100%;">
+                <a href="https://www.facebook.com/VerifiCarEcuador/" title="Visítanos en Facebook" style="text-decoration: none; color: #1877F2; display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; background: #fff; border-radius: 50px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);"><i class="fa-brands fa-facebook" style="font-size: 1.5rem;"></i><span style="font-weight: bold; color: #1d4099;">VerifiCarEcuador</span></a>
+            </div>
+            
+            <!-- Copyright y Ubicación -->
+            <p style="margin-top: 15px; font-size: 0.85em; color: #999; text-align: center; width: 100%;">&copy; 2026 VerifiCar Ecuador. Todos los derechos reservados.</p>
+            <p style="margin-top: 5px; font-size: 0.8em; color: #aaa; text-align: center; width: 100%;"><i class="fa-solid fa-location-dot" style="color: #e53e3e; margin-right: 4px;"></i> Operado desde Cuenca, Ecuador</p>
+        </div>
+    </footer>
 
-  <!-- Botón Flotante WhatsApp -->
-    <a href="https://wa.me/593992661432?text=Hola,%20verificar%20Ecuador%20quiero%20consultar%20sobre%20el%20reporte%20de%20un%20vehículo.%20Esta%20es%20mi%20placa" 
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/593992661432?text=Hola,%20VerifiCar%20Ecuador,%20quiero%20consultar%20sobre%20el%20reporte%20de%20un%20vehículo.%20Esta%20es%20mi%20placa" 
        target="_blank" 
        style="position: fixed; bottom: 20px; right: 20px; background-color: #25D366; color: white; padding: 12px 18px; border-radius: 30px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 1000; font-family: sans-serif; font-size: 14px; display: flex; align-items: center; gap: 8px;">
        <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
@@ -154,6 +313,51 @@
        </svg>
        VerifiCar Placa
     </a>
+
+    <script>
+    const puntosMinutaData = {
+        gravamenes: {
+            titulo: "Gravámenes y prendas sin levantar",
+            texto: "Un crédito prendario o reserva de dominio cancelada pero no levantada formalmente sigue bloqueando trámites; confirma el estado registral antes de pagar."
+        },
+        fotomultas_emov: {
+            titulo: "Fotomultas locales y rezagos de matrícula",
+            texto: "En revisiones preventivas, las fotomultas y deudas o rezagos de matrícula suelen frenar trámites más que los embargos grandes; revísalos antes de cerrar el trato."
+        },
+        traspaso_notaria: {
+            titulo: "Traspaso a tiempo y acuerdos en notaría",
+            texto: "La firma en notaría no cierra el trámite ante el Estado; completa SRI y entidad de tránsito en el plazo de 30 días y deja claro quién asume valores pendientes."
+        }
+    };
+
+    let puntoMinutaActivo = "gravamenes";
+
+    function seleccionarPuntoMinuta(clave, btnEl) {
+        puntoMinutaActivo = clave;
+        document.querySelectorAll(".btn-clausula-minuta").forEach(b => b.classList.remove("activa"));
+        if (btnEl) btnEl.classList.add("activa");
+        renderizarPuntoMinuta();
+        actualizarEnlaceMinuta();
+    }
+
+    function renderizarPuntoMinuta() {
+        const cont = document.getElementById("detalle-clausula-minuta");
+        const item = puntosMinutaData[puntoMinutaActivo];
+        cont.innerHTML = `<div style="font-weight:800; color:#1d4099; margin-bottom:4px;">${item.titulo}</div><div>${item.texto}</div>`;
+    }
+
+    function actualizarEnlaceMinuta() {
+        const placa = document.getElementById("placa-minuta").value.trim().toUpperCase();
+        const link = document.getElementById("link-wa-minuta");
+        const refPlaca = placa ? " (Placa: " + placa + ")" : "";
+        const msg = encodeURIComponent("Hola, VerifiCar Ecuador, revisé el punto '" + puntoMinutaActivo + "' en la guía de compra segura en Cuenca" + refPlaca + " y quiero auditar una placa");
+        link.href = "https://wa.me/593992661432?text=" + msg;
+        link.textContent = placa ? `Auditar placa ${placa} por WhatsApp →` : "VerifiCar esta placa por WhatsApp →";
+    }
+
+    renderizarPuntoMinuta();
+    actualizarEnlaceMinuta();
+    </script>
 
 </body>
 </html>
