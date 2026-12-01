@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multas y Matrícula en Guayaquil (ATM y CTE 2026) | VerifiCar Ecuador</title>
+    <meta name="description" content="Guía práctica sobre multas ATM en Guayaquil, citaciones CTE en carreteras estatales, sincronización de pagos y bloqueos al comprar o transferir un vehículo.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1d4099;
+            --accent-gold: #f59e0b;
+            --text-dark: #1a1a1a;
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; margin: 0; padding: 0; color: var(--text-dark); background-color: var(--bg-light); line-height: 1.6; }
+
+        /* Menú */
+        nav { display: flex; justify-content: center; align-items: center; padding: 15px 20px; background: var(--white); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .logo img { height: 45px; width: auto; display: block; }
+
+        /* Contenedor Guía */
+        .container { max-width: 720px; margin: 40px auto; padding: 0 20px; }
+        
+        /* Header del artículo */
+        .article-header { text-align: center; margin-bottom: 35px; }
+        .badge-tag { display: inline-block; background: #e0e7ff; color: var(--primary-blue); font-size: 0.85rem; font-weight: 700; padding: 6px 14px; border-radius: 20px; margin-bottom: 12px; }
+        h1 { color: var(--primary-blue); margin: 0 0 10px 0; font-size: 1.8rem; line-height: 1.3; }
+        .reading-time { font-size: 0.85rem; color: #666; }
+
+        /* Bloques */
+        .bloque-guia { 
+            background: var(--white); 
+            padding: 30px; 
+            border-radius: 15px; 
+            margin-bottom: 25px; 
+            border-left: 5px solid var(--primary-blue);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+        h2 { color: var(--primary-blue); margin-top: 0; font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
+        p { text-align: justify; text-justify: inter-word; margin: 10px 0; color: #333; }
+        
+        /* Caja Alerta PRO */
+        .caja-alerta {
+            background: #fffbe2;
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        .caja-alerta i { font-size: 1.5rem; color: #d97706; margin-top: 2px; }
+
+        /* Visor interactivo de puntos críticos */
+        .visor-minuta {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+        .visor-minuta-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .visor-minuta-titulo {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .pestanas-clausula {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        @media (max-width: 540px) {
+            .pestanas-clausula { grid-template-columns: 1fr; }
+        }
+        .btn-clausula-minuta {
+            background: #ffffff;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.15s ease;
+        }
+        .btn-clausula-minuta.activa {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border-color: var(--primary-blue);
+        }
+        .detalle-clausula-box {
+            background: #ffffff;
+            border-left: 4px solid var(--primary-blue);
+            border-radius: 0 10px 10px 0;
+            padding: 13px 14px;
+            font-size: 0.89rem;
+            color: #1e293b;
+        }
+        .fila-wa-minuta {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .input-placa-minuta {
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #1a1a1a;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            max-width: 145px;
+            width: 100%;
+        }
+        .link-wa-minuta {
+            color: var(--primary-blue);
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 0.88rem;
+        }
+        .link-wa-minuta:hover { text-decoration: underline; }
+
+        .btn-cta { 
+            display: block; text-align: center; background: var(--primary-blue); 
+            color: white; padding: 18px; border-radius: 12px; 
+            text-decoration: none; font-weight: bold; margin-top: 35px; 
+            box-shadow: 0 4px 12px rgba(29, 64, 153, 0.25);
+            transition: transform 0.2s;
+        }
+        .btn-cta:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><a href="index5.html"><img src="../img/verifiCarlogo.png" alt="VerifiCar Logo"></a></div>
+    </nav>
+
+    <section class="container">
+        
+        <!-- Header con Badges -->
+        <div class="article-header">
+            <span class="badge-tag">🌊 GUÍA LOCAL GUAYAQUIL — ATM Y CTE (2026)</span>
+            <h1>Multas y Matrícula en Guayaquil: Diferencias entre ATM, CTE y Vías Estatales</h1>
+
+            <!-- Destacado de Servicio Independiente -->
+            <div style="background-color: #eef2ff; border-left: 4px solid #1d4099; padding: 10px 14px; margin: 15px 0; border-radius: 0 6px 6px 0; text-align: left;">
+                <p style="margin: 0; color: #1e293b; font-size: 0.9rem; line-height: 1.4;">
+                    🔒 <strong style="color: #1d4099;">Servicio de auditoría privada e independiente:</strong> Verificamos registros oficiales para entregarte un reporte consolidado en minutos.
+                </p>
+            </div>
+            
+            <div class="reading-time">
+                <i class="fa-regular fa-clock"></i> Lectura técnica: 4 minutos | <i class="fa-solid fa-location-dot"></i> Guayaquil, Ecuador
+            </div>
+        </div>
+
+        <!-- Bloque 1 -->
+        <div class="bloque-guia">
+            <h2><i class="fa-solid fa-road"></i> 1. Multas ATM en Guayaquil vs. citaciones CTE en carreteras</h2>
+            <p>Al evaluar un vehículo en Guayaquil o con placa de Guayas, es clave separar lo que ocurre dentro de la jurisdicción de la <strong>Autoridad de Tránsito y Movilidad (ATM)</strong> frente a lo que se registra en vías estatales a cargo de la <strong>Comisión de Tránsito del Ecuador (CTE)</strong>.</p>
+            <p>Un auto puede estar sin novedades en un control local, pero arrastrar citaciones por velocidad o radares en carreteras estatales o cantones vecinos. Revisar solo una fuente deja puntos ciegos antes de pagar o firmar.</p>
+
+            <!-- Visor interactivo de puntos críticos en Guayaquil -->
+            <div class="visor-minuta">
+                <div class="visor-minuta-top">
+                    <span class="visor-minuta-titulo"><i class="fa-solid fa-magnifying-glass"></i> Puntos clave antes de comprar en Guayaquil</span>
+                </div>
+
+                <div class="pestanas-clausula">
+                    <button type="button" class="btn-clausula-minuta activa" onclick="seleccionarPuntoMinuta('atm_cte', this)">🚦 ATM vs. CTE y vías</button>
+                    <button type="button" class="btn-clausula-minuta" onclick="seleccionarPuntoMinuta('pagos', this)">💳 Pagos recientes y saldos</button>
+                    <button type="button" class="btn-clausula-minuta" onclick="seleccionarPuntoMinuta('placa_cedula', this)">🪪 Placa vs. cédula</button>
+                </div>
+
+                <div id="detalle-clausula-minuta" class="detalle-clausula-box"></div>
+
+                <div class="fila-wa-minuta">
+                    <div style="display:flex; align-items:center; gap:8px; flex:1 1 170px;">
+                        <label for="placa-minuta" style="font-size:0.8rem; font-weight:700; color:#334155;">🔎 Placa:</label>
+                        <input id="placa-minuta" type="text" maxlength="10" placeholder="Ej. GBC-1234" class="input-placa-minuta" oninput="actualizarEnlaceMinuta()">
+                    </div>
+                    <a id="link-wa-minuta" href="#" target="_blank" class="link-wa-minuta">VerifiCar esta placa por WhatsApp →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bloque 2 -->
+        <div class="bloque-guia">
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 2. Pagos recientes, tiempos de reflejo y bloqueo en trámites</h2>
+            <p>Cuando un vendedor asegura que "ya pagó la multa" justo antes de vender el carro, hay que tener cuidado: los pagos realizados en banca, ventanillas o plataformas externas pueden tomar horas o días en actualizarse y reflejarse en los sistemas de consulta y matriculación.</p>
+            <p>Si el valor aún figura pendiente o existe una medida cautelar/coactiva asociada al vehículo, el trámite de matrícula o transferencia puede frenarse. Además, el pago de una multa no borra de forma automática las consecuencias legales o administrativas de infracciones graves ni reemplaza el traspaso formal dentro del plazo legal.</p>
+
+            <!-- Caja Alerta PRO -->
+            <div class="caja-alerta">
+                <i class="fa-solid fa-gavel"></i>
+                <div style="font-size: 0.9rem; color: #78350f;">
+                    <strong>Regla de oro legal:</strong> Guarda siempre los comprobantes de pago y verifica el estado real del vehículo antes de entregar el dinero o reconocer firmas. Una promesa verbal o un comprobante sin reflejo efectivo puede trabar tu trámite.
+                </div>
+            </div>
+        </div>
+
+        <!-- Bloque 3 -->
+        <div class="bloque-guia">
+            <h2><i class="fa-solid fa-magnifying-glass-dollar"></i> 3. Lo que más suele pasar inadvertido en autos de Guayaquil</h2>
+            <p>En la revisión preventiva de vehículos con historial en Guayaquil o rutas de la Costa, conviene poner atención a tres puntos frecuentes:</p>
+            <p>🛣️ • <strong>Multas en ejes estatales o cantones cercanos:</strong> Citaciones generadas fuera del perímetro urbano inmediato que aparecen al cruzar la placa en CTE o ANT.<br>
+            📋 • <strong>Matriculación y valores pendientes:</strong> Atrasos de matrícula o valores no cancelados que impiden avanzar con el proceso vehicular hasta regularizarlos.<br>
+            🔒 • <strong>Gravámenes, reservas de dominio o coactivas:</strong> Restricciones legales o deudas de propietarios anteriores que bloquean el traspaso si no se auditan a tiempo.</p>
+        </div>
+
+        <!-- Preguntas Frecuentes Nivel Pro -->
+        <div style="margin: 40px 0; background: #ffffff; padding: 30px; border-radius: 15px; border: 1px solid #e0e0e0; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+            <div style="text-align: center; margin-bottom: 25px;">
+                <i class="fa-solid fa-shield-halved" style="font-size: 45px; color: #1d4099; margin-bottom: 10px;"></i>
+                <h3 style="color: #1d4099; margin: 0;">Preguntas Frecuentes sobre Multas y Trámites en Guayaquil</h3>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <strong style="color: #1d4099;">¿Cuál es la diferencia entre revisar por placa y por cédula?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Consultar por placa muestra las citaciones y deudas vinculadas al vehículo (sin importar quién lo manejaba), mientras que consultar por cédula muestra las infracciones asociadas al conductor y los puntos de licencia. Para comprar o matricular un auto, el foco principal es la placa.</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <strong style="color: #1d4099;">¿Si el vendedor pagó hoy una multa ATM o CTE, ya puedo matricular?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">No siempre de inmediato. A veces el sistema demora en actualizar el estado de pagado, por lo que conviene confirmar el registro efectivo y conservar el comprobante antes de cerrar la operación.</p>
+            </div>
+
+            <div>
+                <strong style="color: #1d4099;">¿Cómo evitar sorpresas al comprar un vehículo con historial en Guayaquil?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Tal como advierten los <a href="https://verificarecuador.com/" target="_blank" style="color: #1d4099; text-decoration: none; font-weight: 600;">estándares de auditoría de VerifiCar Ecuador</a>, lo recomendable es hacer una auditoría preventiva revisando los registros públicos institucionales (ANT, SRI, ATM/CTE y Función Judicial) antes de firmar la minuta o realizar pagos definitivos.</p>
+            </div>
+        </div>
+
+        <!-- Botón CTA -->
+        <a href="https://wa.me/593992661432?text=Hola,%20VerifiCar%20Ecuador,%20leí%20la%20guía%20de%20Guayaquil%20(ATM%20y%20CTE)%20y%20quiero%20auditar%20un%20vehículo" target="_blank" class="btn-cta">
+            <i class="fa-brands fa-whatsapp" style="margin-right: 8px; font-size: 1.2rem;"></i> ¿Vas a comprar o matricular en Guayaquil? VerifiCa la placa aquí
+        </a>
+
+        <!-- Firma de Autor o Nota de Edición -->
+        <div style="margin: 25px 0 30px 0; padding: 15px; background: #f8fafc; border-left: 4px solid #1d4099; border-radius: 0 8px 8px 0; font-size: 0.85em; color: #64748b;">
+            <p style="margin: 0; text-align: left;">
+                <i class="fa-solid fa-pen-nib" style="color: #1d4099; margin-right: 5px;"></i>
+                <strong>Nota técnica:</strong> Artículo redactado y verificado por el equipo de análisis legal de 
+                <a href="https://verificarecuador.com/" style="color: #1d4099; font-weight: bold; text-decoration: none;">VerifiCar Ecuador</a> 
+                en Cuenca, Ecuador. Queda prohibida su reproducción sin atribución de origen.
+            </p>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="index5.html" style="color: var(--primary-blue); font-weight: 600; text-decoration: none;">
+                <i class="fa-solid fa-arrow-left"></i> Volver a Artículos y Guías
+            </a>
+        </div>
+    </section>
+
+    <footer style="width: 100%; padding: 50px 20px; color: #555; font-size: 0.95em; border-top: 3px solid #1d4099; margin-top: 60px; background-color: #f4f4f4; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box;">
+        <div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <p style="margin: 0 0 10px 0; font-size: 1.2em; color: #1a1a1a; text-align: center; width: 100%;"><strong>VerifiCar | Ecuador</strong></p>
+            <p style="margin: 0 0 20px 0; text-align: center; width: 100%;">Reportes vehiculares confiables.</p>
+            
+            <p style="margin: 10px 0; text-align: center; width: 100%;">¿Consultas? Escríbenos a: <br><a href="mailto:contacto@verificarecuador.com" style="color: #1d4099; font-weight: bold; text-decoration: none; font-size: 1.1em;">contacto@verificarecuador.com</a></p>
+            
+            <p style="margin: 20px 0 10px 0; color: #777; line-height: 1.6; padding: 0 10px; text-align: center; width: 100%;"><i class="fa-solid fa-lock" style="margin-right: 8px;"></i>Protegemos tu privacidad: Toda la información proporcionada es confidencial.</p>
+            
+            <!-- Texto de Protección Legal / Propiedad Intelectual -->
+            <p style="margin: 10px 0; font-size: 0.78em; color: #888; line-height: 1.4; padding: 0 10px; text-align: center; width: 100%;">
+                Todo el contenido, código, guías técnicas, artículos y estructura legal están protegidos bajo la Ley de Propiedad Intelectual del Ecuador. Queda prohibida la reproducción parcial o total, copia o extracción no autorizada de estos contenidos. El plagio o uso no autorizado en otros dominios será objeto de acciones legales ante el SENADI y denuncias de infracción de derechos de autor (DMCA / baja de dominio).
+            </p>
+
+            <div style="margin: 20px 0; display: flex; justify-content: center; width: 100%;">
+                <a href="https://www.facebook.com/VerifiCarEcuador/" title="Visítanos en Facebook" style="text-decoration: none; color: #1877F2; display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; background: #fff; border-radius: 50px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);"><i class="fa-brands fa-facebook" style="font-size: 1.5rem;"></i><span style="font-weight: bold; color: #1d4099;">VerifiCarEcuador</span></a>
+            </div>
+            
+            <!-- Copyright y Ubicación -->
+            <p style="margin-top: 15px; font-size: 0.85em; color: #999; text-align: center; width: 100%;">&copy; 2026 VerifiCar Ecuador. Todos los derechos reservados.</p>
+            <p style="margin-top: 5px; font-size: 0.8em; color: #aaa; text-align: center; width: 100%;"><i class="fa-solid fa-location-dot" style="color: #e53e3e; margin-right: 4px;"></i> Operado desde Cuenca, Ecuador</p>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/593992661432?text=Hola,%20VerifiCar%20Ecuador,%20quiero%20consultar%20sobre%20el%20reporte%20de%20un%20vehículo.%20Esta%20es%20mi%20placa" 
+       target="_blank" 
+       style="position: fixed; bottom: 20px; right: 20px; background-color: #25D366; color: white; padding: 12px 18px; border-radius: 30px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 1000; font-family: sans-serif; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+       <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.52-.075-.149-.67-1.612-.916-2.207-.242-.579-.487-.5-1.612-.5-.074 0-.148 0-.222 0-.223 0-.585.084-.891.417-.306.333-1.167 1.139-1.167 2.781 0 1.642 1.194 3.229 1.359 3.442.164.213 2.277 3.518 5.517 4.935.772.333 1.375.532 1.846.68.775.247 1.48.212 2.039.129.622-.093 1.916-.784 2.184-1.542.268-.758.268-1.408.185-1.542-.083-.133-.306-.213-.603-.362zM12 0C5.373 0 0 5.373 0 12c0 2.115.556 4.185 1.615 6L0 24l6.234-1.597C8.038 23.398 9.98 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.815c-1.745 0-3.456-.467-4.945-1.348l-.354-.21-3.674.937 1.01-3.582-.23-.374c-.97-1.58-1.482-3.408-1.482-5.264 0-5.594 4.555-10.149 10.149-10.149 5.595 0 10.15 4.555 10.15 10.149 0 5.594-4.555 10.149-10.15 10.149 z"/>
+       </svg>
+       VerifiCar Placa
+    </a>
+
+    <script>
+    const puntosMinutaData = {
+        atm_cte: {
+            titulo: "Diferencia entre ATM y CTE / vías estatales",
+            texto: "Las citaciones locales de Guayaquil pasan por la ATM, mientras que las vías estatales o cantones sin agencia municipal propia corresponden a CTE/ANT; conviene revisar todo el historial antes de comprar."
+        },
+        pagos: {
+            titulo: "Pagos recientes y actualización en sistema",
+            texto: "Aunque el vendedor haya pagado una multa en banca o ventanilla, la actualización en el sistema puede demorar; verifica el estado real y guarda el comprobante."
+        },
+        placa_cedula: {
+            titulo: "Multas por placa vs. multas por cédula",
+            texto: "La placa reúne las citaciones del vehículo y la cédula reúne las del conductor; al comprar o matricular, revisa la placa y cualquier restricción o gravamen vinculado."
+        }
+    };
+
+    let puntoMinutaActivo = "atm_cte";
+
+    function seleccionarPuntoMinuta(clave, btnEl) {
+        puntoMinutaActivo = clave;
+        document.querySelectorAll(".btn-clausula-minuta").forEach(b => b.classList.remove("activa"));
+        if (btnEl) btnEl.classList.add("activa");
+        renderizarPuntoMinuta();
+        actualizarEnlaceMinuta();
+    }
+
+    function renderizarPuntoMinuta() {
+        const cont = document.getElementById("detalle-clausula-minuta");
+        const item = puntosMinutaData[puntoMinutaActivo];
+        cont.innerHTML = `<div style="font-weight:800; color:#1d4099; margin-bottom:4px;">${item.titulo}</div><div>${item.texto}</div>`;
+    }
+
+    function actualizarEnlaceMinuta() {
+        const placa = document.getElementById("placa-minuta").value.trim().toUpperCase();
+        const link = document.getElementById("link-wa-minuta");
+        const refPlaca = placa ? " (Placa: " + placa + ")" : "";
+        const msg = encodeURIComponent("Hola, VerifiCar Ecuador, revisé el punto '" + puntoMinutaActivo + "' en la guía de Guayaquil (ATM y CTE)" + refPlaca + " y quiero auditar una placa");
+        link.href = "https://wa.me/593992661432?text=" + msg;
+        link.textContent = placa ? `Auditar placa ${placa} por WhatsApp →` : "VerifiCar esta placa por WhatsApp →";
+    }
+
+    renderizarPuntoMinuta();
+    actualizarEnlaceMinuta();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multas, RTV y Matrícula en Quito (AMT 2026) | VerifiCar Ecuador</title>
+    <meta name="description" content="Guía práctica para comprar o matricular un carro en Quito: multas AMT, recargos por RTV o calendarización, traspaso y bloqueos ocultos.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1d4099;
+            --accent-gold: #f59e0b;
+            --text-dark: #1a1a1a;
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; margin: 0; padding: 0; color: var(--text-dark); background-color: var(--bg-light); line-height: 1.6; }
+
+        /* Menú */
+        nav { display: flex; justify-content: center; align-items: center; padding: 15px 20px; background: var(--white); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .logo img { height: 45px; width: auto; display: block; }
+
+        /* Contenedor Guía */
+        .container { max-width: 720px; margin: 40px auto; padding: 0 20px; }
+        
+        /* Header del artículo */
+        .article-header { text-align: center; margin-bottom: 35px; }
+        .badge-tag { display: inline-block; background: #e0e7ff; color: var(--primary-blue); font-size: 0.85rem; font-weight: 700; padding: 6px 14px; border-radius: 20px; margin-bottom: 12px; }
+        h1 { color: var(--primary-blue); margin: 0 0 10px 0; font-size: 1.8rem; line-height: 1.3; }
+        .reading-time { font-size: 0.85rem; color: #666; }
+
+        /* Bloques */
+        .bloque-guia { 
+            background: var(--white); 
+            padding: 30px; 
+            border-radius: 15px; 
+            margin-bottom: 25px; 
+            border-left: 5px solid var(--primary-blue);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+        h2 { color: var(--primary-blue); margin-top: 0; font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
+        p { text-align: justify; text-justify: inter-word; margin: 10px 0; color: #333; }
+        
+        /* Caja Alerta PRO */
+        .caja-alerta {
+            background: #fffbe2;
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        .caja-alerta i { font-size: 1.5rem; color: #d97706; margin-top: 2px; }
+
+        /* Visor interactivo de puntos críticos */
+        .visor-minuta {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+        .visor-minuta-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .visor-minuta-titulo {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .pestanas-clausula {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        @media (max-width: 540px) {
+            .pestanas-clausula { grid-template-columns: 1fr; }
+        }
+        .btn-clausula-minuta {
+            background: #ffffff;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.15s ease;
+        }
+        .btn-clausula-minuta.activa {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border-color: var(--primary-blue);
+        }
+        .detalle-clausula-box {
+            background: #ffffff;
+            border-left: 4px solid var(--primary-blue);
+            border-radius: 0 10px 10px 0;
+            padding: 13px 14px;
+            font-size: 0.89rem;
+            color: #1e293b;
+        }
+        .fila-wa-minuta {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .input-placa-minuta {
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #1a1a1a;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            max-width: 145px;
+            width: 100%;
+        }
+        .link-wa-minuta {
+            color: var(--primary-blue);
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 0.88rem;
+        }
+        .link-wa-minuta:hover { text-decoration: underline; }
+
+        .btn-cta { 
+            display: block; text-align: center; background: var(--primary-blue); 
+            color: white; padding: 18px; border-radius: 12px; 
+            text-decoration: none; font-weight: bold; margin-top: 35px; 
+            box-shadow: 0 4px 12px rgba(29, 64, 153, 0.25);
+            transition: transform 0.2s;
+        }
+        .btn-cta:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><a href="index5.html"><img src="../img/verifiCarlogo.png" alt="VerifiCar Logo"></a></div>
+    </nav>
+
+    <section class="container">
+        
+        <!-- Header con Badges -->
+        <div class="article-header">
+            <span class="badge-tag">🏙️ GUÍA LOCAL QUITO — AMT (2026)</span>
+            <h1>Multas, RTV y Matrícula en Quito: Qué Revisar en AMT Antes de Comprar</h1>
+
+            <!-- Destacado de Servicio Independiente -->
+            <div style="background-color: #eef2ff; border-left: 4px solid #1d4099; padding: 10px 14px; margin: 15px 0; border-radius: 0 6px 6px 0; text-align: left;">
+                <p style="margin: 0; color: #1e293b; font-size: 0.9rem; line-height: 1.4;">
+                    🔒 <strong style="color: #1d4099;">Servicio de auditoría privada e independiente:</strong> Verificamos registros oficiales para entregarte un reporte consolidado en minutos.
+                </p>
+            </div>
+            
+            <div class="reading-time">
+                <i class="fa-regular fa-clock"></i> Lectura técnica: 4 minutos | <i class="fa-solid fa-location-dot"></i> Quito, Ecuador
+            </div>
+        </div>
+
+        <!-- Bloque 1 -->
+        <div class="bloque-guia">
+            <h2><i class="fa-solid fa-car-side"></i> 1. Rubros de Quito (AMT) vs. SRI y ANT: Por qué no basta ver un solo portal</h2>
+            <p>Quien compra un carro usado en Quito suele revisar primero el SRI y dar por hecho que todo está al día. Sin embargo, la <strong>Agencia Metropolitana de Tránsito (AMT)</strong> maneja valores y controles propios vinculados a la Revisión Técnica Vehicular (RTV), la calendarización anual y el Permiso Anual de Circulación (PAC).</p>
+            <p>En la práctica, un vehículo puede tener el impuesto fiscal al día o haber circulado fuera de su mes asignado y acumular recargos por calendarización, inasistencia o no aprobación de la RTV antes de agendar un nuevo turno o cerrar una transferencia.</p>
+
+            <!-- Visor interactivo de puntos críticos en Quito -->
+            <div class="visor-minuta">
+                <div class="visor-minuta-top">
+                    <span class="visor-minuta-titulo"><i class="fa-solid fa-clipboard-check"></i> Puntos clave antes de comprar en Quito</span>
+                </div>
+
+                <div class="pestanas-clausula">
+                    <button type="button" class="btn-clausula-minuta activa" onclick="seleccionarPuntoMinuta('rtv', this)">🛠️ RTV y calendarización</button>
+                    <button type="button" class="btn-clausula-minuta" onclick="seleccionarPuntoMinuta('impugnadas', this)">⚖️ Multas impugnadas</button>
+                    <button type="button" class="btn-clausula-minuta" onclick="seleccionarPuntoMinuta('transferencia', this)">📄 Traspaso y balcones</button>
+                </div>
+
+                <div id="detalle-clausula-minuta" class="detalle-clausula-box"></div>
+
+                <div class="fila-wa-minuta">
+                    <div style="display:flex; align-items:center; gap:8px; flex:1 1 170px;">
+                        <label for="placa-minuta" style="font-size:0.8rem; font-weight:700; color:#334155;">🔎 Placa:</label>
+                        <input id="placa-minuta" type="text" maxlength="10" placeholder="Ej. PBX-1234" class="input-placa-minuta" oninput="actualizarEnlaceMinuta()">
+                    </div>
+                    <a id="link-wa-minuta" href="#" target="_blank" class="link-wa-minuta">VerifiCar esta placa por WhatsApp →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bloque 2 -->
+        <div class="bloque-guia">
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 2. Recargos por atraso, RTV pendiente y traspaso en Quito</h2>
+            <p>En Quito, el incumplimiento de la calendarización por último dígito de placa, la falta de aprobación o asistencia a la RTV y los rezagos anuales de matrícula generan multas específicas que complican el calendario del comprador. Cuando se cierra el año (como en diciembre), los vehículos rezagados pasan a esquemas de regularización con recargo y deben esperar los ciclos correspondientes para completar el proceso anual.</p>
+            <p>Además, si compras un vehículo en Quito para matricularlo o transferirlo en otro cantón, conviene revisar tanto el estado de la placa en el sistema nacional como las obligaciones locales y judicaturas antes de entregar el saldo final.</p>
+
+            <!-- Caja Alerta PRO -->
+            <div class="caja-alerta">
+                <i class="fa-solid fa-gavel"></i>
+                <div style="font-size: 0.9rem; color: #78350f;">
+                    <strong>Regla de oro legal:</strong> Que el vendedor diga que "en diciembre se arregla" o que el SRI no muestre deuda no limpia las citaciones ni los pendientes de RTV/calendarización. Exige respaldo del estado real de la placa antes de firmar la minuta.
+                </div>
+            </div>
+        </div>
+
+        <!-- Bloque 3 -->
+        <div class="bloque-guia">
+            <h2><i class="fa-solid fa-magnifying-glass-dollar"></i> 3. Riesgos habituales al comprar un auto con historial en Quito</h2>
+            <p>Al auditar vehículos con placas de Pichincha o circulación frecuente en Quito, los riesgos que más afectan al comprador son:</p>
+            <p>💸 • <strong>Multas o recargos por RTV / calendarización no pagados:</strong> Deudas de $25 o $50 por mes fuera de calendario, recargo anual o revisión técnica no aprobada que frenan turnos y trámites.<br>
+            🛑 • <strong>Citaciones en disputa o sin cierre registral:</strong> Infracciones impugnadas que aún figuran abiertas o con medidas administrativas sin levantar.<br>
+            🔒 • <strong>Traspaso demorado o coactivas:</strong> Dejar pasar los 30 días tras el reconocimiento de firmas expone a multas por transferencia tardía y a bloqueos judiciales del dueño anterior.</p>
+        </div>
+
+        <!-- Preguntas Frecuentes Nivel Pro -->
+        <div style="margin: 40px 0; background: #ffffff; padding: 30px; border-radius: 15px; border: 1px solid #e0e0e0; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+            <div style="text-align: center; margin-bottom: 25px;">
+                <i class="fa-solid fa-shield-halved" style="font-size: 45px; color: #1d4099; margin-bottom: 10px;"></i>
+                <h3 style="color: #1d4099; margin: 0;">Preguntas Frecuentes sobre Trámites en Quito (AMT)</h3>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <strong style="color: #1d4099;">¿Por qué un carro con el SRI en cero puede tener problemas al matricular en Quito?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Porque el SRI administra el impuesto vehicular y transferencias fiscales, mientras que la AMT controla la RTV, el Permiso Anual de Circulación, recargos por calendarización y multas o bloqueos locales asociados a la placa.</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <strong style="color: #1d4099;">¿Qué pasa si compro un auto en Quito y luego quiero matricularlo en otra ciudad?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Los valores pendientes, citaciones vigentes, coactivas o bloqueos registrales no desaparecen por cambiar de cantón. Debes verificar primero si existen restricciones o trámites pendientes que impidan avanzar con la transferencia.</p>
+            </div>
+
+            <div>
+                <strong style="color: #1d4099;">¿Cómo revisar una placa de Quito antes de cerrar el trato?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Tal como advierten los <a href="https://verificarecuador.com/" target="_blank" style="color: #1d4099; text-decoration: none; font-weight: 600;">estándares de auditoría de VerifiCar Ecuador</a>, lo recomendable es realizar una auditoría preventiva consultando los registros públicos institucionales (ANT, SRI, AMT y Función Judicial) antes de firmar la minuta o transferir dinero.</p>
+            </div>
+        </div>
+
+        <!-- Botón CTA -->
+        <a href="https://wa.me/593992661432?text=Hola,%20VerifiCar%20Ecuador,%20leí%20la%20guía%20de%20Quito%20(AMT)%20y%20quiero%20auditar%20un%20vehículo" target="_blank" class="btn-cta">
+            <i class="fa-brands fa-whatsapp" style="margin-right: 8px; font-size: 1.2rem;"></i> ¿Vas a comprar o matricular en Quito? VerifiCa la placa aquí
+        </a>
+
+        <!-- Firma de Autor o Nota de Edición -->
+        <div style="margin: 25px 0 30px 0; padding: 15px; background: #f8fafc; border-left: 4px solid #1d4099; border-radius: 0 8px 8px 0; font-size: 0.85em; color: #64748b;">
+            <p style="margin: 0; text-align: left;">
+                <i class="fa-solid fa-pen-nib" style="color: #1d4099; margin-right: 5px;"></i>
+                <strong>Nota técnica:</strong> Artículo redactado y verificado por el equipo de análisis legal de 
+                <a href="https://verificarecuador.com/" style="color: #1d4099; font-weight: bold; text-decoration: none;">VerifiCar Ecuador</a> 
+                en Cuenca, Ecuador. Queda prohibida su reproducción sin atribución de origen.
+            </p>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="index5.html" style="color: var(--primary-blue); font-weight: 600; text-decoration: none;">
+                <i class="fa-solid fa-arrow-left"></i> Volver a Artículos y Guías
+            </a>
+        </div>
+    </section>
+
+    <footer style="width: 100%; padding: 50px 20px; color: #555; font-size: 0.95em; border-top: 3px solid #1d4099; margin-top: 60px; background-color: #f4f4f4; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box;">
+        <div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <p style="margin: 0 0 10px 0; font-size: 1.2em; color: #1a1a1a; text-align: center; width: 100%;"><strong>VerifiCar | Ecuador</strong></p>
+            <p style="margin: 0 0 20px 0; text-align: center; width: 100%;">Reportes vehiculares confiables.</p>
+            
+            <p style="margin: 10px 0; text-align: center; width: 100%;">¿Consultas? Escríbenos a: <br><a href="mailto:contacto@verificarecuador.com" style="color: #1d4099; font-weight: bold; text-decoration: none; font-size: 1.1em;">contacto@verificarecuador.com</a></p>
+            
+            <p style="margin: 20px 0 10px 0; color: #777; line-height: 1.6; padding: 0 10px; text-align: center; width: 100%;"><i class="fa-solid fa-lock" style="margin-right: 8px;"></i>Protegemos tu privacidad: Toda la información proporcionada es confidencial.</p>
+            
+            <!-- Texto de Protección Legal / Propiedad Intelectual -->
+            <p style="margin: 10px 0; font-size: 0.78em; color: #888; line-height: 1.4; padding: 0 10px; text-align: center; width: 100%;">
+                Todo el contenido, código, guías técnicas, artículos y estructura legal están protegidos bajo la Ley de Propiedad Intelectual del Ecuador. Queda prohibida la reproducción parcial o total, copia o extracción no autorizada de estos contenidos. El plagio o uso no autorizado en otros dominios será objeto de acciones legales ante el SENADI y denuncias de infracción de derechos de autor (DMCA / baja de dominio).
+            </p>
+
+            <div style="margin: 20px 0; display: flex; justify-content: center; width: 100%;">
+                <a href="https://www.facebook.com/VerifiCarEcuador/" title="Visítanos en Facebook" style="text-decoration: none; color: #1877F2; display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; background: #fff; border-radius: 50px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);"><i class="fa-brands fa-facebook" style="font-size: 1.5rem;"></i><span style="font-weight: bold; color: #1d4099;">VerifiCarEcuador</span></a>
+            </div>
+            
+            <!-- Copyright y Ubicación -->
+            <p style="margin-top: 15px; font-size: 0.85em; color: #999; text-align: center; width: 100%;">&copy; 2026 VerifiCar Ecuador. Todos los derechos reservados.</p>
+            <p style="margin-top: 5px; font-size: 0.8em; color: #aaa; text-align: center; width: 100%;"><i class="fa-solid fa-location-dot" style="color: #e53e3e; margin-right: 4px;"></i> Operado desde Cuenca, Ecuador</p>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/593992661432?text=Hola,%20VerifiCar%20Ecuador,%20quiero%20consultar%20sobre%20el%20reporte%20de%20un%20vehículo.%20Esta%20es%20mi%20placa" 
+       target="_blank" 
+       style="position: fixed; bottom: 20px; right: 20px; background-color: #25D366; color: white; padding: 12px 18px; border-radius: 30px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 1000; font-family: sans-serif; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+       <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.52-.075-.149-.67-1.612-.916-2.207-.242-.579-.487-.5-1.612-.5-.074 0-.148 0-.222 0-.223 0-.585.084-.891.417-.306.333-1.167 1.139-1.167 2.781 0 1.642 1.194 3.229 1.359 3.442.164.213 2.277 3.518 5.517 4.935.772.333 1.375.532 1.846.68.775.247 1.48.212 2.039.129.622-.093 1.916-.784 2.184-1.542.268-.758.268-1.408.185-1.542-.083-.133-.306-.213-.603-.362zM12 0C5.373 0 0 5.373 0 12c0 2.115.556 4.185 1.615 6L0 24l6.234-1.597C8.038 23.398 9.98 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.815c-1.745 0-3.456-.467-4.945-1.348l-.354-.21-3.674.937 1.01-3.582-.23-.374c-.97-1.58-1.482-3.408-1.482-5.264 0-5.594 4.555-10.149 10.149-10.149 5.595 0 10.15 4.555 10.15 10.149 0 5.594-4.555 10.149-10.15 10.149 z"/>
+       </svg>
+       VerifiCar Placa
+    </a>
+
+    <script>
+    const puntosMinutaData = {
+        rtv: {
+            titulo: "RTV y calendarización en Quito",
+            texto: "No cumplir el mes asignado, no asistir o no aprobar la Revisión Técnica Vehicular (RTV) o dejar impaga la matrícula genera multas y recargos que debes detectar antes de comprar."
+        },
+        impugnadas: {
+            titulo: "Multas impugnadas o sin cierre registral",
+            texto: "Que el vendedor diga que impugnó una citación no garantiza que el bloqueo ya esté levantado; verifica si existen trámites pendientes o valores aún cargados a la placa."
+        },
+        transferencia: {
+            titulo: "Traspaso a tiempo y balcones municipales",
+            texto: "El traspaso exige completar los pasos formales dentro del plazo legal tras el reconocimiento de firmas para evitar multas por extemporaneidad o embargos posteriores."
+        }
+    };
+
+    let puntoMinutaActivo = "rtv";
+
+    function seleccionarPuntoMinuta(clave, btnEl) {
+        puntoMinutaActivo = clave;
+        document.querySelectorAll(".btn-clausula-minuta").forEach(b => b.classList.remove("activa"));
+        if (btnEl) btnEl.classList.add("activa");
+        renderizarPuntoMinuta();
+        actualizarEnlaceMinuta();
+    }
+
+    function renderizarPuntoMinuta() {
+        const cont = document.getElementById("detalle-clausula-minuta");
+        const item = puntosMinutaData[puntoMinutaActivo];
+        cont.innerHTML = `<div style="font-weight:800; color:#1d4099; margin-bottom:4px;">${item.titulo}</div><div>${item.texto}</div>`;
+    }
+
+    function actualizarEnlaceMinuta() {
+        const placa = document.getElementById("placa-minuta").value.trim().toUpperCase();
+        const link = document.getElementById("link-wa-minuta");
+        const refPlaca = placa ? " (Placa: " + placa + ")" : "";
+        const msg = encodeURIComponent("Hola, VerifiCar Ecuador, revisé el punto '" + puntoMinutaActivo + "' en la guía de Quito (AMT)" + refPlaca + " y quiero auditar una placa");
+        link.href = "https://wa.me/593992661432?text=" + msg;
+        link.textContent = placa ? `Auditar placa ${placa} por WhatsApp →` : "VerifiCar esta placa por WhatsApp →";
+    }
+
+    renderizarPuntoMinuta();
+    actualizarEnlaceMinuta();
+    </script>
+
+</body>
+</html>
