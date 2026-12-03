@@ -130,6 +130,67 @@ justify-content: space-between;
 
 }
 
+/* Cuadrícula compacta de 2 columnas solo en móvil */
+@media (max-width: 767px) {
+
+.grid-articulos {
+
+display: grid;
+
+grid-template-columns: repeat(2, minmax(0, 1fr));
+
+gap: 12px;
+
+margin-bottom: 35px;
+
+}
+
+.card-articulo {
+
+padding: 16px;
+
+border-radius: 12px;
+
+}
+
+.card-icon {
+
+font-size: 1.5rem;
+
+margin-bottom: 8px;
+
+}
+
+.card-articulo h2 {
+
+font-size: 1rem;
+
+line-height: 1.25;
+
+margin-bottom: 8px;
+
+}
+
+.card-articulo p {
+
+font-size: 0.82rem;
+
+line-height: 1.4;
+
+margin-bottom: 12px;
+
+}
+
+.btn-leer {
+
+font-size: 0.82rem;
+
+gap: 5px;
+
+}
+
+}
+
 
 
 /* Efecto al pasar el mouse por la tarjeta */
@@ -269,6 +330,22 @@ text-decoration: none;
     color: #475569;
   }
 
+  .pista-carrusel-movil {
+    display: none;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #1d4099;
+    font-weight: 600;
+  }
+
+  @media (max-width: 767px) {
+    .pista-carrusel-movil {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
   .buscador-guias-vacio {
     display: none;
     max-width: 720px;
@@ -340,6 +417,9 @@ text-decoration: none;
     </button>
   </div>
   <div id="estado-guias" class="buscador-guias-estado"></div>
+  <div id="pista-carrusel-movil" class="pista-carrusel-movil">
+    <i class="fa-solid fa-table-cells-large"></i> Busca arriba por tema o escríbenos para verificar tu placa
+  </div>
 </div>
 
 <div id="vacio-guias" class="buscador-guias-vacio">
@@ -606,6 +686,7 @@ Leer artículo completo <i class="fa-solid fa-arrow-right"></i>
     const input = document.getElementById("filtro-guias");
     const limpiarBtn = document.getElementById("limpiar-guias");
     const estado = document.getElementById("estado-guias");
+    const pistaMovil = document.getElementById("pista-carrusel-movil");
     const vacio = document.getElementById("vacio-guias");
     const tarjetas = Array.from(document.querySelectorAll(".card-articulo"));
 
@@ -631,6 +712,10 @@ Leer artículo completo <i class="fa-solid fa-arrow-right"></i>
       });
 
       limpiarBtn.classList.toggle("visible", consulta.length > 0);
+
+      if (pistaMovil) {
+        pistaMovil.style.display = visibles > 1 ? "" : "none";
+      }
 
       if (!consulta) {
         estado.textContent = `Mostrando las ${tarjetas.length} guías disponibles.`;
