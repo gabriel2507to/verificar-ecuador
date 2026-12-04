@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costos y trámites antes de comprar | VerifiCar Ecuador</title>
+    <meta name="description" content="Organiza tu dinero antes de comprar un auto usado en Ecuador, revisa trámites, tiempos, horarios y plazos, y consulta el glosario de términos.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1d4099;
+            --accent-gold: #f59e0b;
+            --text-dark: #1a1a1a;
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; margin: 0; padding: 0; color: var(--text-dark); background-color: var(--bg-light); line-height: 1.6; }
+
+        nav { display: flex; justify-content: center; align-items: center; padding: 15px 20px; background: var(--white); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .logo img { height: 45px; width: auto; display: block; }
+
+        .container { max-width: 760px; margin: 35px auto; padding: 0 20px; }
+
+        .article-header { text-align: center; margin-bottom: 20px; }
+        .badge-tag { display: inline-block; background: #e0e7ff; color: var(--primary-blue); font-size: 0.85rem; font-weight: 700; padding: 6px 14px; border-radius: 20px; margin-bottom: 10px; }
+        h1 { color: var(--primary-blue); margin: 0 0 8px 0; font-size: 1.75rem; line-height: 1.3; }
+
+        .resumen-directo {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-blue);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            font-size: 0.9rem;
+            color: #334155;
+        }
+        .resumen-directo p { margin: 0; }
+
+        .carta-restaurante {
+            background: var(--white);
+            border-radius: 16px;
+            border-top: 5px solid var(--primary-blue);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+            overflow: hidden;
+        }
+        .carta-encabezado {
+            padding: 18px 22px 14px 22px;
+            background: #f8fafc;
+            border-bottom: 1.5px dashed #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .carta-titulo { font-weight: 900; color: var(--primary-blue); font-size: 1rem; }
+        .carta-precio-base {
+            background: #ecfdf5;
+            color: #15803d;
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid #86efac;
+        }
+
+        .menu-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: #f1f5f9;
+            padding: 8px;
+            gap: 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        @media (max-width: 560px) { .menu-tabs { grid-template-columns: 1fr; } }
+        .tab-menu {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 11px;
+            padding: 11px 12px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: #1e293b;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+        .tab-menu:hover { border-color: var(--primary-blue); background: #eff6ff; }
+        .tab-menu.activa { background: var(--primary-blue); color: #ffffff; border-color: var(--primary-blue); }
+
+        .carta-cuerpo { padding: 22px; }
+        .seccion-menu { display: none; }
+        .seccion-menu.activa { display: block; }
+
+        .subtitulo-seccion { font-size: 1.08rem; font-weight: 900; color: var(--primary-blue); margin: 0 0 6px 0; }
+        .descripcion-seccion { font-size: 0.88rem; color: #475569; margin: 0 0 14px 0; }
+
+        .plato-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 13px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 11px;
+            background: #f8fafc;
+            margin-bottom: 10px;
+        }
+        .plato-nombre { font-weight: 800; color: #0f172a; font-size: 0.92rem; }
+        .plato-pregunta { font-size: 0.79rem; color: var(--primary-blue); font-weight: 700; margin-top: 2px; }
+        .plato-detalle { font-size: 0.82rem; color: #475569; margin-top: 4px; }
+        .plato-precio {
+            font-weight: 900;
+            color: var(--primary-blue);
+            font-size: 0.84rem;
+            white-space: nowrap;
+            background: #eef2ff;
+            padding: 4px 9px;
+            border-radius: 8px;
+        }
+
+        /* Simulador rápido de golpes al colchón */
+        .simulador-golpes {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+        }
+        .simulador-titulo {
+            font-size: 0.88rem;
+            font-weight: 900;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+        .chips-golpes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 10px;
+        }
+        .chip-golpe {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            color: #1e293b;
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 0.79rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .chip-golpe.activo {
+            background: #fef3c7;
+            border-color: var(--accent-gold);
+            color: #78350f;
+        }
+        .barra-colchon-wrap {
+            background: #e2e8f0;
+            height: 9px;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+        .barra-colchon-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent-gold);
+            transition: width 0.2s ease;
+        }
+        .simulador-resumen {
+            font-size: 0.83rem;
+            color: #334155;
+        }
+
+        .paso-tramite {
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--primary-blue);
+            border-radius: 11px;
+            background: #f8fafc;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+        }
+        .paso-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .paso-titulo { font-weight: 900; color: #0f172a; font-size: 0.92rem; }
+        .paso-plazo {
+            font-size: 0.75rem;
+            font-weight: 800;
+            background: #fffbe2;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+        .paso-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+        .paso-docs { font-size: 0.82rem; color: #334155; margin: 0 0 5px 0; }
+        .paso-negociacion { font-size: 0.8rem; color: #0f172a; font-weight: 700; margin: 0; }
+
+        .caja-horarios {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 11px;
+            padding: 13px 15px;
+            margin-bottom: 12px;
+            font-size: 0.84rem;
+            color: #1e293b;
+        }
+        .caja-horarios strong { color: var(--primary-blue); }
+
+        .fila-controles { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+        .input-presupuesto, .input-placa-cierre, .input-situacion-cierre {
+            padding: 10px 13px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #0f172a;
+            background: #ffffff;
+        }
+        .input-presupuesto { max-width: 185px; width: 100%; font-weight: 800; }
+        .input-placa-cierre { max-width: 165px; width: 100%; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+        .input-situacion-cierre { flex: 1 1 220px; width: 100%; }
+
+        .chips-montos { display: flex; flex-wrap: wrap; gap: 7px; }
+        .btn-monto {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            color: #1e293b;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.81rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-monto:hover, .btn-monto.activo { background: var(--primary-blue); color: #ffffff; border-color: var(--primary-blue); }
+
+        .grid-reparto { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+        @media (max-width: 600px) { .grid-reparto { grid-template-columns: 1fr; } }
+        .caja-reparto { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 11px; padding: 12px; }
+        .caja-reparto.auto { border-left: 4px solid var(--primary-blue); }
+        .caja-reparto.colchon { border-left: 4px solid var(--accent-gold); }
+        .caja-reparto.verif { border-left: 4px solid #15803d; }
+        .etiqueta-rep { font-size: 0.72rem; text-transform: uppercase; font-weight: 800; color: #64748b; }
+        .monto-rep { font-size: 1.18rem; font-weight: 900; color: #0f172a; margin: 3px 0; }
+        .nota-rep { font-size: 0.78rem; color: #475569; margin: 0; }
+
+        .caja-urgencia {
+            background: #fffbe2;
+            border: 1px solid #fcd34d;
+            border-radius: 11px;
+            padding: 13px 15px;
+            font-size: 0.87rem;
+            color: #78350f;
+            margin-top: 12px;
+        }
+        .veredicto-plata {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed #f59e0b;
+            font-size: 0.84rem;
+            color: #92400e;
+            font-weight: 700;
+        }
+
+        .grupo-glos-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            color: #64748b;
+            margin: 12px 0 6px 0;
+        }
+        .grupo-glos-label:first-of-type { margin-top: 4px; }
+
+        .glos-fila-menu { border: 1.5px solid #e2e8f0; border-radius: 11px; background: #f8fafc; margin-bottom: 8px; overflow: hidden; }
+        .glos-fila-menu.abierta { border-color: var(--primary-blue); background: #ffffff; }
+        .glos-btn-plato {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.89rem;
+            font-weight: 800;
+            color: #0f172a;
+            cursor: pointer;
+            text-align: left;
+        }
+        .glos-fila-menu.abierta .glos-btn-plato { background: #eef2ff; color: var(--primary-blue); }
+        .glos-cuerpo-plato { display: none; padding: 11px 14px 13px 14px; border-top: 1px solid #e2e8f0; font-size: 0.86rem; color: #1e293b; }
+        .glos-fila-menu.abierta .glos-cuerpo-plato { display: block; }
+
+        .comanda-cierre {
+            padding: 18px 22px 22px 22px;
+            background: #f8fafc;
+            border-top: 1.5px dashed #cbd5e1;
+        }
+        .fila-cierre-campos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .btn-wa-menu {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            background: var(--primary-blue);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.98rem;
+            padding: 15px 18px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(29, 64, 153, 0.25);
+        }
+        .alcance-nota {
+            margin-top: 12px;
+            font-size: 0.78rem;
+            color: #64748b;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><a href="index5.html"><img src="../img/verifiCarlogo.png" alt="VerifiCar Logo"></a></div>
+    </nav>
+
+    <section class="container">
+        <div class="article-header">
+            <span class="badge-tag">💰 COSTOS, TRÁMITES Y GLOSARIO</span>
+            <h1>Cuida tu dinero, tiempos y trámites antes de pagar</h1>
+            <p style="margin: 8px 0 0 0; color: #1d4099; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.02em;">
+                VerifiCar | Ecuador  "Datos que precisan, resultados que aceleran."
+            </p>
+            
+        </div>
+
+        <div class="resumen-directo">
+            <p>💰 Al comprar un auto usado, no basta con fijarte en el precio de venta: importa cuánto margen dejas, qué documentos e instituciones intervienen, qué horarios rigen y cuánto tiempo toma cada paso. Verificar la placa por <strong>$5</strong> antes de pagar te ayuda a detectar trabas antes de mover tu dinero.</p>
+        </div>
+
+        <div class="carta-restaurante">
+            <div class="carta-encabezado">
+                <span class="carta-titulo"><i class="fa-solid fa-wallet"></i> ÍNDICE DE COMPRA VEHICULAR</span>
+                <span class="carta-precio-base">Verificar esta placa: $5</span>
+            </div>
+
+            <div class="menu-tabs">
+                <button type="button" class="tab-menu activa" onclick="cambiarTabMenu('presupuesto', this)">
+                    <i class="fa-solid fa-calculator"></i> 1. Presupuesto y costos
+                </button>
+                <button type="button" class="tab-menu" onclick="cambiarTabMenu('tramites', this)">
+                    <i class="fa-solid fa-file-contract"></i> 2. Trámites, tiempos y horarios
+                </button>
+                <button type="button" class="tab-menu" onclick="cambiarTabMenu('glosario', this)">
+                    <i class="fa-solid fa-book-open"></i> 3. Glosario
+                </button>
+            </div>
+
+            <div class="carta-cuerpo">
+                <!-- 1. PRESUPUESTO Y COSTOS -->
+                <div class="seccion-menu activa" id="tab-presupuesto">
+                    <h2 class="subtitulo-seccion">Reparte tu dinero y mira dónde suele ir la plata</h2>
+                    <p class="descripcion-seccion">Calcula tu tope del carro, deja margen para trámites y verifica los 5 gastos que más pesan al comprar un usado.</p>
+
+                    <div class="fila-controles">
+                        <input id="monto-total" type="number" min="1000" step="500" value="12000" class="input-presupuesto" oninput="actualizarPresupuesto(false)">
+                        <div class="chips-montos">
+                            <button type="button" class="btn-monto" onclick="fijarMonto(8000, this)">$8,000</button>
+                            <button type="button" class="btn-monto activo" onclick="fijarMonto(12000, this)">$12,000</button>
+                            <button type="button" class="btn-monto" onclick="fijarMonto(16000, this)">$16,000</button>
+                            <button type="button" class="btn-monto" onclick="fijarMonto(22000, this)">$22,000</button>
+                        </div>
+                    </div>
+
+                    <div class="grid-reparto">
+                        <div class="caja-reparto auto">
+                            <div class="etiqueta-rep">Tope sugerido auto</div>
+                            <div class="monto-rep" id="monto-auto">$10,375</div>
+                            <p class="nota-rep">Para no quedarte sin liquidez.</p>
+                        </div>
+                        <div class="caja-reparto colchon">
+                            <div class="etiqueta-rep">Margen trámites / pendientes</div>
+                            <div class="monto-rep" id="monto-colchon">$1,620</div>
+                            <p class="nota-rep">Respaldo orientativo de gastos.</p>
+                        </div>
+                        <div class="caja-reparto verif">
+                            <div class="etiqueta-rep">Escudo previo ($5)</div>
+                            <div class="monto-rep" style="color:#15803d;" id="porcentaje-escudo">0.04%</div>
+                            <p class="nota-rep">Peso de $5 frente a tu presupuesto.</p>
+                        </div>
+                    </div>
+
+                    <!-- Termómetro rápido de escenarios sobre el colchón -->
+                    <div class="simulador-golpes">
+                        <div class="simulador-titulo"><i class="fa-solid fa-fire-flame-curved"></i> ¿Qué escenarios te preocupan o te mencionaron?</div>
+                        <div class="chips-golpes">
+                            <button type="button" class="chip-golpe" data-costo="250" onclick="toggleGolpe(this)">Traspaso y notaría (~$250)</button>
+                            <button type="button" class="chip-golpe" data-costo="450" onclick="toggleGolpe(this)">Multas o matrícula pendiente (~$450)</button>
+                            <button type="button" class="chip-golpe" data-costo="350" onclick="toggleGolpe(this)">Bloqueo / gravamen / gestión (~$350)</button>
+                            <button type="button" class="chip-golpe" data-costo="220" onclick="toggleGolpe(this)">Mantenimiento o revisión inicial (~$220)</button>
+                        </div>
+                        <div class="barra-colchon-wrap">
+                            <div class="barra-colchon-fill" id="barra-colchon"></div>
+                        </div>
+                        <div class="simulador-resumen" id="resumen-golpes">
+                            Toca uno o más escenarios para ver cuánto de tu margen orientativo absorberían.
+                        </div>
+                    </div>
+
+                    <div class="plato-item">
+                        <div>
+                            <div class="plato-nombre">1. Traspaso, notaría y trámites</div>
+                            <div class="plato-pregunta">¿Cuánto cuesta poner el carro a mi nombre y quién paga qué?</div>
+                            <div class="plato-detalle">Pesa el reconocimiento de firmas notarial (por cada firma que aplique), el impuesto del 1% de transferencia de dominio (sobre el valor mayor entre lo pactado y el avalúo) y tasas/especies o revisión de tránsito. Acuerden por escrito quién asume cada rubro antes de firmar.</div>
+                        </div>
+                        <div class="plato-precio">$120 – $450+</div>
+                    </div>
+
+                    <div class="plato-item">
+                        <div>
+                            <div class="plato-nombre">2. Multas, deudas y matrícula atrasada</div>
+                            <div class="plato-pregunta">¿Las pago yo o el dueño? ¿Y si dice que ya pagó ayer pero no sale?</div>
+                            <div class="plato-detalle">Si arrastra multas, valores o matrícula atrasada, frena el trámite o termina saliendo de la negociación o de tu bolsillo si no se descuenta a tiempo. Además, pasar los plazos de transferencia trae recargos o multas, y un pago reciente sin reflejo exige respaldo antes de confiar.</div>
+                        </div>
+                        <div class="plato-precio">$50 – $1,000+</div>
+                    </div>
+
+                    <div class="plato-item">
+                        <div>
+                            <div class="plato-nombre">3. Gravámenes, reserva de dominio y bloqueos</div>
+                            <div class="plato-pregunta">¿Si tuvo crédito o reserva ya cancelada, cuánto cuesta levantarla? ¿Y si hay bloqueo?</div>
+                            <div class="plato-detalle">Más allá de lo que cueste levantar una reserva o resolver una traba, el mayor golpe en plata es entregar dinero por un carro que no se puede traspasar de inmediato o que exige gestiones y costos extra para destrabarse.</div>
+                        </div>
+                        <div class="plato-precio">Variable / Riesgo alto</div>
+                    </div>
+
+                    <div class="plato-item">
+                        <div>
+                            <div class="plato-nombre">4. Adelantos, "cartas de venta" y presupuesto</div>
+                            <div class="plato-pregunta">¿Cuánto dar de adelanto? ¿Conviene "carta de venta" más barata y traspasar luego?</div>
+                            <div class="plato-detalle">Dar adelantos a ciegas o aceptar atajos sin traspaso formal suele costar caro en liquidez, desacuerdos o problemas para poner el carro a tu nombre después. Deja margen en tu presupuesto para no quedarte sin aire.</div>
+                        </div>
+                        <div class="plato-precio">Margen 13.5% – 15%</div>
+                    </div>
+
+                    <div class="plato-item">
+                        <div>
+                            <div class="plato-nombre">5. Mecánica y gastos inmediatos al recibirlo</div>
+                            <div class="plato-pregunta">¿Cuánto guardar para revisión mecánica, llantas, frenos, aceite o detalles?</div>
+                            <div class="plato-detalle">Si gastas el 100% de tu plata solo en el precio del vehículo, cualquier mantenimiento básico (aceite, filtros, frenos, llantas o un ajuste inicial) te obliga a endeudarte o postergar lo necesario apenas empiezas a usarlo.</div>
+                        </div>
+                        <div class="plato-precio">$80 – $350</div>
+                    </div>
+
+                    <div class="caja-urgencia" id="texto-urgencia"></div>
+                </div>
+
+                <!-- 2. TRÁMITES, REQUISITOS, INSTITUCIONES, TIEMPOS, HORARIOS Y PLAZOS -->
+                <div class="seccion-menu" id="tab-tramites">
+                    <h2 class="subtitulo-seccion">Trámites, requisitos, tiempos, horarios y plazos</h2>
+                    <p class="descripcion-seccion">Qué se hace, dónde se tramita, cuánto suele demorar cada etapa y qué horarios tener en cuenta para no perder días ni turnos.</p>
+
+                    <div class="caja-horarios">
+                        <strong><i class="fa-solid fa-clock"></i> Horarios y logística a considerar:</strong> Las ventanillas presenciales de entidades públicas (como SRI y centros de tránsito/matriculación) suelen atender entre semana en horario diurno (por ejemplo, <strong>08:00 a 17:00</strong> o con horarios partidos y atención sabatina limitada según el GAD o centro de revisión). Las consultas y pagos en línea funcionan las 24 horas, pero los pagos recientes pueden tardar en reflejarse y el cierre de cajas o ventanillas frena cualquier trámite del día.
+                    </div>
+
+                    <div class="paso-tramite">
+                        <div class="paso-top">
+                            <span class="paso-titulo">Paso 1: Verificación previa de placa y antecedentes</span>
+                            <span class="paso-plazo">Antes de pagar · Rápido</span>
+                        </div>
+                        <div class="paso-meta">
+                            <span><i class="fa-solid fa-magnifying-glass"></i> VerifiCar Ecuador ($5)</span>
+                            <span><i class="fa-solid fa-hourglass-half"></i> Tiempo: previo al trato (evita perder días después)</span>
+                        </div>
+                        <p class="paso-docs"><strong>Qué se verifica:</strong> Estado de la placa, posibles deudas, multas, gravámenes o bloqueos antes de ir a notaría, pedir turno o entregar adelanto.</p>
+                        <p class="paso-negociacion">Qué cuidar: Si sale algo que frena o cuesta plata, negocia o detén el pago antes de comprometerte.</p>
+                    </div>
+
+                    <div class="paso-tramite">
+                        <div class="paso-top">
+                            <span class="paso-titulo">Paso 2: Contrato de compraventa y reconocimiento de firmas</span>
+                            <span class="paso-plazo">Vigencia: 30 días calendario</span>
+                        </div>
+                        <div class="paso-meta">
+                            <span><i class="fa-solid fa-landmark"></i> Notaría Pública</span>
+                            <span><i class="fa-solid fa-hourglass-half"></i> Tiempo: suele resolverse en el día</span>
+                        </div>
+                        <p class="paso-docs"><strong>Requisitos y horario:</strong> Cédula/identidad y papeleta de votación de las partes (y cónyuge si aplica), matrícula y datos del vehículo. Hazlo en horario notarial hábil y ten en cuenta que desde la legalización corren <strong>30 días calendario</strong> para completar el traspaso.</p>
+                        <p class="paso-negociacion">Qué cuidar: Acuerden por escrito quién paga notaría, impuesto y trámites antes de firmar.</p>
+                    </div>
+
+                    <div class="paso-tramite">
+                        <div class="paso-top">
+                            <span class="paso-titulo">Paso 3: Impuesto de transferencia (1%) y obligaciones</span>
+                            <span class="paso-plazo">Con anticipación al turno</span>
+                        </div>
+                        <div class="paso-meta">
+                            <span><i class="fa-solid fa-building-columns"></i> SRI / Bancos o recaudación</span>
+                            <span><i class="fa-solid fa-hourglass-half"></i> Tiempo: 1 a 2 días si hay pagos/conciliación</span>
+                        </div>
+                        <p class="paso-docs"><strong>Qué se verifica:</strong> Matrícula al día, obligaciones correspondientes y pago del impuesto del 1% de transferencia de dominio. Evita pagar a última hora antes de ir a ventanilla para que el comprobante y el sistema estén listos.</p>
+                        <p class="paso-negociacion">Qué cuidar: Si hay valores pendientes o pagos sin reflejar, pide respaldo y aclara quién los cubre.</p>
+                    </div>
+
+                    <div class="paso-tramite">
+                        <div class="paso-top">
+                            <span class="paso-titulo">Paso 4: Revisión vehicular, improntas y matrícula</span>
+                            <span class="paso-plazo">Dentro de los 30 días del contrato</span>
+                        </div>
+                        <div class="paso-meta">
+                            <span><i class="fa-solid fa-car"></i> GAD Municipal de Tránsito / Matriculación / ANT</span>
+                            <span><i class="fa-solid fa-hourglass-half"></i> Tiempo: depende del turno (puede tomar días o semanas si hay trabas)</span>
+                        </div>
+                        <p class="paso-docs"><strong>Requisitos y horario:</strong> Contrato notarizado, cédulas/papeletas, matrícula original, comprobantes de pago/impuestos y tasas, más revisión técnica e improntas según corresponda en el centro de atención. Llega con anticipación a tu turno dentro del horario de atención del centro.</p>
+                        <p class="paso-negociacion">Qué verificar: No dejes vencer los 30 días del contrato ni postergues el traspaso indefinidamente.</p>
+                    </div>
+
+                    <div class="caja-urgencia">
+                        <strong>¿Qué suele alargar más el proceso?</strong> Sacar turno tarde, pagar al límite del horario o toparse con multas, gravámenes, revisión pendiente o un contrato cerca de vencer los 30 días.
+                    </div>
+                </div>
+
+                <!-- 3. GLOSARIO (ANTECEDENTES + TRÁMITES) -->
+                <div class="seccion-menu" id="tab-glosario">
+                    <h2 class="subtitulo-seccion">Glosario rápido de antecedentes y trámites</h2>
+                    <p class="descripcion-seccion">Toca cualquier término para entenderlo en palabras simples y ver qué cuidar con tu plata y tus tiempos.</p>
+
+                    <div class="grupo-glos-label">Estado del vehículo y deudas</div>
+
+                    <div class="glos-fila-menu abierta">
+                        <button type="button" class="glos-btn-plato" onclick="toggleGlosMenu(this)">
+                            <span>Bloqueo o restricción vehicular</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="glos-cuerpo-plato">
+                            <strong>En palabras simples:</strong> Limitación o freno registrado sobre el vehículo que puede trabar trámites o transferencias hasta aclararse.<br>
+                            <strong>Ojo con tu plata:</strong> No entregues dinero dando por hecho que se destraba fácil después.
+                        </div>
+                    </div>
+
+                    <div class="glos-fila-menu">
+                        <button type="button" class="glos-btn-plato" onclick="toggleGlosMenu(this)">
+                            <span>Reserva de dominio</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="glos-cuerpo-plato">
+                            <strong>En palabras simples:</strong> Limitación vinculada al vehículo (por ejemplo, por compra a crédito) que restringe transferir libremente mientras esté vigente.<br>
+                            <strong>Ojo con tu plata:</strong> Verifica si sigue activa o ya fue levantada antes de comprometer el traspaso.
+                        </div>
+                    </div>
+
+                    <div class="glos-fila-menu">
+                        <button type="button" class="glos-btn-plato" onclick="toggleGlosMenu(this)">
+                            <span>Gravamen o medida cautelar</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="glos-cuerpo-plato">
+                            <strong>En palabras simples:</strong> Carga o medida registrada que vincula el vehículo a una obligación o proceso y puede limitar su disponibilidad.<br>
+                            <strong>Ojo con tu plata:</strong> Verifica primero qué pesa sobre la placa antes de soltar un adelanto.
+                        </div>
+                    </div>
+
+                    <div class="glos-fila-menu">
+                        <button type="button" class="glos-btn-plato" onclick="toggleGlosMenu(this)">
+                            <span>Multas por placa vs. por cédula</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="glos-cuerpo-plato">
+                            <strong>En palabras simples:</strong> Lo de la placa corresponde al vehículo; lo de la cédula o licencia corresponde al conductor o persona.<br>
+                            <strong>Ojo con tu plata:</strong> Al comprar un auto usado, verifica siempre lo que pesa sobre la placa.
+                        </div>
+                    </div>
+
+                    <div class="glos-fila-menu">
+                        <button type="button" class="glos-btn-plato" onclick="toggleGlosMenu(this)">
+                            <span>Pago reciente sin reflejo</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="glos-cuerpo-plato">
+                            <strong>En palabras simples:</strong> Pago hecho hace poco que aún no figura actualizado o reflejado en los sistemas de consulta.<br>
+                            <strong>Ojo con tu plata:</strong> No te fíes solo de la palabra del vendedor; verifica el estado real y guarda respaldos.
+                        </div>
+                    </div>
+
+                    <div class="grupo-glos-label">Términos del trámite, notaría y matrícula</div>
+
+                    <div class="glos-fila-menu">
+                        <button type="button" class="glos-btn-plato" onclick="toggleGlosMenu(this)">
+                            <span>Reconocimiento de firmas</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="glos-cuerpo-plato">
+                            <strong>En palabras simples:</strong> Diligencia en notaría donde comprador y vendedor ratifican sus firmas ante notario/a para formalizar el contrato.<br>
+                            <strong>Ojo con tu plata:</strong> Acuerden quién asume el costo notarial y verifiquen bien los datos antes de firmar.
+                        </div>
+                    </div>
+
+                    <div class="glos-fila-menu">
+                        <button type="button" class="glos-btn-plato" onclick="toggleGlosMenu(this)">
+                            <span>Impuesto del 1% de transferencia de dominio</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="glos-cuerpo-plato">
+                            <strong>En palabras simples:</strong> Impuesto asociado al traspaso del vehículo, calculado sobre el valor mayor entre lo pactado y el avalúo correspondiente.<br>
+                            <strong>Ojo con tu plata:</strong> Inclúyelo en tu margen de trámites para que no te tome desprevenido al cerrar.
+                        </div>
+                    </div>
+
+                    <div class="glos-fila-menu">
+                        <button type="button" class="glos-btn-plato" onclick="toggleGlosMenu(this)">
+                            <span>Vigencia de los 30 días del contrato</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="glos-cuerpo-plato">
+                            <strong>En palabras simples:</strong> Plazo de referencia desde que se legaliza el contrato para avanzar con la transferencia de dominio.<br>
+                            <strong>Ojo con tu plata:</strong> Dejar pasar ese tiempo puede traer recargos, multas o trabas para completar el trámite.
+                        </div>
+                    </div>
+
+                    <div class="glos-fila-menu">
+                        <button type="button" class="glos-btn-plato" onclick="toggleGlosMenu(this)">
+                            <span>Improntas y revisión técnica vehicular</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="glos-cuerpo-plato">
+                            <strong>En palabras simples:</strong> Verificación física de numeración/chasis/motor e inspección del estado del vehículo en el centro de tránsito/matriculación.<br>
+                            <strong>Ojo con tu plata:</strong> Si el carro tiene fallas o numeración ilegible/alterada, frena el avance o te costará tiempo y dinero.
+                        </div>
+                    </div>
+
+                    <div class="glos-fila-menu">
+                        <button type="button" class="glos-btn-plato" onclick="toggleGlosMenu(this)">
+                            <span>Matrícula al día / especies y tasas</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="glos-cuerpo-plato">
+                            <strong>En palabras simples:</strong> Estar al corriente con el ciclo anual de matrícula y pagar los valores/especies administrativos del proceso.<br>
+                            <strong>Ojo con tu plata:</strong> Un vehículo con matrícula vencida o pendiente acumula costos que suelen salir de la negociación.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comanda-cierre">
+                <div style="font-weight:900; color:var(--primary-blue); font-size:0.93rem; margin-bottom:8px;">
+                    ¿Vas a mover tu plata en este trato? Verifica esta placa por $5
+                </div>
+
+                <div class="fila-cierre-campos">
+                    <input id="placa-cierre" type="text" maxlength="10" placeholder="Placa (Ej. ABC-1234)" class="input-placa-cierre" oninput="actualizarEnlaceMenu()">
+                    <input id="situacion-cierre" type="text" placeholder="¿Qué te pidió o dijo el vendedor? (opcional)" class="input-situacion-cierre" oninput="actualizarEnlaceMenu()">
+                </div>
+
+                <a id="btn-wa-menu" href="#" target="_blank" class="btn-wa-menu">
+                    <i class="fa-brands fa-whatsapp" style="font-size:1.2rem;"></i> VerifiCar esta placa ($5)
+                </a>
+
+                <p class="alcance-nota">
+                    🔒 Revisión previa orientativa de datos y antecedentes ($5); no constituye asesoría jurídica formal ni inspección mecánica. Requisitos, horarios, tiempos y montos varían según entidad, cantón y caso.
+                </p>
+            </div>
+        </div>
+
+
+        <div style="margin-top: 24px; text-align: center;">
+            <a href="index5.html" style="color: var(--primary-blue); font-weight: 600; text-decoration: none;">
+                <i class="fa-solid fa-arrow-left"></i> Volver a Artículos y Guías
+            </a>
+        </div>
+
+<!-- Destacado de Servicio Independiente -->
+            <div style="background-color: #eef2ff; border-left: 4px solid #1d4099; padding: 10px 14px; margin: 15px 0; border-radius: 0 6px 6px 0; text-align: left;">
+                <p style="margin: 0; color: #1e293b; font-size: 0.9rem; line-height: 1.4;">
+                    🔒 <strong style="color: #1d4099;">Servicio de auditoría privada e independiente:</strong> Verificamos registros oficiales para entregarte un reporte consolidado en minutos.
+                </p>
+            </div>
+
+
+            
+    </section>
+
+    <footer style="width: 100%; padding: 50px 20px; color: #555; font-size: 0.95em; border-top: 3px solid #1d4099; margin-top: 60px; background-color: #f4f4f4; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box;">
+        <div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <p style="margin: 0 0 10px 0; font-size: 1.2em; color: #1a1a1a; text-align: center; width: 100%;"><strong>VerifiCar | Ecuador</strong></p>
+            <p style="margin: 0 0 20px 0; text-align: center; width: 100%;">Reportes vehiculares confiables.</p>
+            
+            <p style="margin: 10px 0; text-align: center; width: 100%;">¿Consultas? Escríbenos a: <br><a href="mailto:contacto@verificarecuador.com" style="color: #1d4099; font-weight: bold; text-decoration: none; font-size: 1.1em;">contacto@verificarecuador.com</a></p>
+            
+            <p style="margin: 20px 0 10px 0; color: #777; line-height: 1.6; padding: 0 10px; text-align: center; width: 100%;"><i class="fa-solid fa-lock" style="margin-right: 8px;"></i>Protegemos tu privacidad: Toda la información proporcionada es confidencial.</p>
+            
+            <!-- Texto de Protección Legal / Propiedad Intelectual -->
+            <p style="margin: 10px 0; font-size: 0.78em; color: #888; line-height: 1.4; padding: 0 10px; text-align: center; width: 100%;">
+                Todo el contenido, código, guías técnicas, artículos y estructura legal están protegidos bajo la Ley de Propiedad Intelectual del Ecuador. Queda prohibida la reproducción parcial o total, copia o extracción no autorizada de estos contenidos. El plagio o uso no autorizado en otros dominios será objeto de acciones legales ante el SENADI y denuncias de infracción de derechos de autor (DMCA / baja de dominio).
+            </p>
+
+            <div style="margin: 20px 0; display: flex; justify-content: center; width: 100%;">
+                <a href="https://www.facebook.com/VerifiCarEcuador/" title="Visítanos en Facebook" style="text-decoration: none; color: #1877F2; display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; background: #fff; border-radius: 50px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);"><i class="fa-brands fa-facebook" style="font-size: 1.5rem;"></i><span style="font-weight: bold; color: #1d4099;">VerifiCarEcuador</span></a>
+            </div>
+            
+            <!-- Copyright y Ubicación -->
+            <p style="margin-top: 15px; font-size: 0.85em; color: #999; text-align: center; width: 100%;">&copy; 2026 VerifiCar Ecuador. Todos los derechos reservados.</p>
+            <p style="margin-top: 5px; font-size: 0.8em; color: #aaa; text-align: center; width: 100%;"><i class="fa-solid fa-location-dot" style="color: #e53e3e; margin-right: 4px;"></i> Operado desde Cuenca, Ecuador</p>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/593992661432?text=Hola,%20VerifiCar%20Ecuador,%20quiero%20consultar%20sobre%20el%20reporte%20de%20un%20vehículo.%20Esta%20es%20mi%20placa" 
+       target="_blank" 
+       style="position: fixed; bottom: 20px; right: 20px; background-color: #25D366; color: white; padding: 12px 18px; border-radius: 30px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 1000; font-family: sans-serif; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+       <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.52-.075-.149-.67-1.612-.916-2.207-.242-.579-.487-.5-1.612-.5-.074 0-.148 0-.222 0-.223 0-.585.084-.891.417-.306.333-1.167 1.139-1.167 2.781 0 1.642 1.194 3.229 1.359 3.442.164.213 2.277 3.518 5.517 4.935.772.333 1.375.532 1.846.68.775.247 1.48.212 2.039.129.622-.093 1.916-.784 2.184-1.542.268-.758.268-1.408.185-1.542-.083-.133-.306-.213-.603-.362zM12 0C5.373 0 0 5.373 0 12c0 2.115.556 4.185 1.615 6L0 24l6.234-1.597C8.038 23.398 9.98 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.815c-1.745 0-3.456-.467-4.945-1.348l-.354-.21-3.674.937 1.01-3.582-.23-.374c-.97-1.58-1.482-3.408-1.482-5.264 0-5.594 4.555-10.149 10.149-10.149 5.595 0 10.15 4.555 10.15 10.149 0 5.594-4.555 10.149-10.15 10.149 z"/>
+       </svg>
+       VerifiCar Placa
+    </a>
+
+    <script>
+    let datosMenuPres = { total: 12000, topeAuto: 10375, colchon: 1620 };
+
+    function cambiarTabMenu(nombre, btn) {
+        document.querySelectorAll(".tab-menu").forEach(b => b.classList.remove("activa"));
+        if (btn) btn.classList.add("activa");
+
+        document.querySelectorAll(".seccion-menu").forEach(sec => sec.classList.remove("activa"));
+        const target = document.getElementById("tab-" + nombre);
+        if (target) target.classList.add("activa");
+    }
+
+    function fijarMonto(valor, btn) {
+        document.getElementById("monto-total").value = valor;
+        document.querySelectorAll(".btn-monto").forEach(b => b.classList.remove("activo"));
+        if (btn) btn.classList.add("activo");
+        actualizarPresupuesto(true);
+    }
+
+    function actualizarPresupuesto(desdeChip) {
+        if (!desdeChip) {
+            document.querySelectorAll(".btn-monto").forEach(b => b.classList.remove("activo"));
+        }
+        const raw = parseFloat(document.getElementById("monto-total").value);
+        const total = (!isNaN(raw) && raw >= 500) ? raw : 12000;
+        const pct = total <= 10000 ? 0.15 : 0.135;
+        const colchon = Math.round(total * pct);
+        const topeAuto = Math.max(0, Math.round(total - colchon - 5));
+        const pesoPct = ((5 / total) * 100).toFixed(2);
+
+        datosMenuPres = { total, topeAuto, colchon };
+
+        document.getElementById("monto-auto").textContent = "$" + topeAuto.toLocaleString("en-US");
+        document.getElementById("monto-colchon").textContent = "$" + colchon.toLocaleString("en-US");
+        document.getElementById("porcentaje-escudo").textContent = pesoPct + "%";
+
+        const consejoMargen = total < 8000
+            ? "Con presupuestos ajustados, cualquier multa o pendiente sin revisar te deja sin margen rápido: verifica antes de dar un centavo."
+            : "Proteger un colchón de $" + colchon.toLocaleString("en-US") + " solo sirve si no se lo comen trámites o pendientes que debiste detectar antes.";
+
+        document.getElementById("texto-urgencia").innerHTML =
+            `<strong>Una ganga frente a tu plata:</strong> Vas a mover unos <strong>$${total.toLocaleString("en-US")}</strong> entre el auto (hasta <strong>$${topeAuto.toLocaleString("en-US")}</strong>) y un margen de <strong>$${colchon.toLocaleString("en-US")}</strong>. Poner <strong>$5</strong> (${pesoPct}% de tu total) antes de pagar es mínimo frente a perder tiempo o dinero por un problema oculto.` +
+            `<div class="veredicto-plata">${consejoMargen}</div>`;
+
+        actualizarSimuladorGolpes();
+        actualizarEnlaceMenu();
+    }
+
+    function toggleGolpe(btn) {
+        btn.classList.toggle("activo");
+        actualizarSimuladorGolpes();
+    }
+
+    function actualizarSimuladorGolpes() {
+        const activos = Array.from(document.querySelectorAll(".chip-golpe.activo"));
+        const suma = activos.reduce((acc, b) => acc + (parseFloat(b.dataset.costo) || 0), 0);
+        const colchon = datosMenuPres.colchon || 1;
+        const pct = Math.min(100, Math.round((suma / colchon) * 100));
+
+        document.getElementById("barra-colchon").style.width = pct + "%";
+
+        if (activos.length === 0) {
+            document.getElementById("resumen-golpes").innerHTML =
+                "Toca uno o más escenarios para ver cuánto de tu margen orientativo absorberían.";
+            return;
+        }
+
+        const extra = suma > colchon ? ` Te pasarías en <strong>$${(suma - colchon).toLocaleString("en-US")}</strong> de tu margen calculado.` : "";
+        document.getElementById("resumen-golpes").innerHTML =
+            `Escenarios seleccionados: <strong>~$${suma.toLocaleString("en-US")}</strong> referenciales (${pct}% de tu margen de $${colchon.toLocaleString("en-US")}).${extra} Verificar la placa por <strong>$5</strong> ayuda a detectar antes qué de esto es real.`;
+    }
+
+    function toggleGlosMenu(btn) {
+        const fila = btn.closest(".glos-fila-menu");
+        fila.classList.toggle("abierta");
+    }
+
+    function actualizarEnlaceMenu() {
+        const placa = document.getElementById("placa-cierre").value.trim().toUpperCase();
+        const situacion = document.getElementById("situacion-cierre").value.trim();
+
+        let msg = `Hola VerifiCar Ecuador, presupuesto aprox. $${datosMenuPres.total.toLocaleString("en-US")} (tope auto: $${datosMenuPres.topeAuto.toLocaleString("en-US")}, margen: $${datosMenuPres.colchon.toLocaleString("en-US")})`;
+        if (placa) msg += ` | Placa: ${placa}`;
+        if (situacion) msg += ` | Situación: ${situacion}`;
+        msg += ". Quiero verificar esta placa ($5).";
+
+        const btn = document.getElementById("btn-wa-menu");
+        btn.href = "https://wa.me/593992661432?text=" + encodeURIComponent(msg);
+        btn.innerHTML = `<i class="fa-brands fa-whatsapp" style="font-size:1.2rem;"></i> ${placa ? `Verificar esta placa (${placa}) - $5` : "Verificar esta placa ($5)"}`;
+    }
+
+    actualizarPresupuesto(true);
+    </script>
+</body>
+</html>
