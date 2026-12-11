@@ -35,9 +35,9 @@
           "temporalCoverage": "2026",
           "isAccessibleForFree": true,
           "variableMeasured": [
-            "Rezagos de matrícula, RTV, calendarización o tasas anuales (62%)",
-            "Citaciones de tránsito o multas en GADs como EMOV y AMT (27%)",
-            "Impuesto de transferencia pendiente o traspasos sin cerrar (15%)",
+            "Rezagos de matrícula, RTV, calendarización o tasas anuales (58%)",
+            "Citaciones de tránsito o multas en GADs como EMOV y AMT (31%)",
+            "Impuesto de transferencia pendiente o traspasos sin cerrar (19%)",
             "Alertas críticas registrales o placa sin registro (4%)",
             "Monto promedio de deuda detectada en vehículos con novedades ($269.73 USD)"
           ]
@@ -50,7 +50,7 @@
               "name": "¿Qué porcentaje de autos y motos usadas en Ecuador tienen deudas o alertas ocultas?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Según el corte acumulado de 2026 de VerifiCar Ecuador sobre 26 auditorías preventivas, el 73% de los vehículos revisados presentó algún valor pendiente, recargo o alerta registral, y solo el 27% salió completamente limpio."
+                "text": "Según el corte acumulado de 2026 de VerifiCar Ecuador sobre 26 auditorías preventivas (24 automóviles y 2 motocicletas), el 73% de los vehículos revisados presentó algún valor pendiente, recargo o alerta registral, y solo el 27% salió completamente limpio."
               }
             },
             {
@@ -58,7 +58,7 @@
               "name": "¿Cuánto dinero suele deber un vehículo usado con novedades en Ecuador?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "En los casos con valores pendientes analizados en 2026 por VerifiCar Ecuador, la deuda acumulada promedia $269.73 USD, con registros que van desde $29.28 USD hasta $1,160.19 USD por recargos de calendarización, RTV, tasas anuales y citaciones."
+                "text": "En los 18 casos con valores pendientes analizados en 2026 por VerifiCar Ecuador, la deuda acumulada promedia $269.73 USD, con registros que van desde $29.28 USD hasta $1,160.19 USD por recargos de calendarización, RTV, tasas anuales y citaciones."
               }
             },
             {
@@ -66,7 +66,7 @@
               "name": "¿Cuál es el problema más común al revisar una placa antes de comprar en Ecuador?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Los rezagos de matrícula, Revisión Técnica Vehicular (RTV), recargos por calendarización y tasas anuales representan el hallazgo más frecuente (62% de los casos), seguidos por citaciones de tránsito en GADs como EMOV o AMT (27%) y transferencias de dominio sin cerrar (15%)."
+                "text": "Los rezagos de matrícula, Revisión Técnica Vehicular (RTV), recargos por calendarización y tasas anuales representan el hallazgo más frecuente (58% de los casos), seguidos por citaciones de tránsito en GADs como EMOV o AMT (31%) y transferencias de dominio sin cerrar (19%)."
               }
             }
           ]
@@ -251,6 +251,56 @@
         }
         .ficha-acciones a:hover { text-decoration: underline; }
 
+        /* Tarjetas de Casos Reales Anonimizados */
+        .casos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .caso-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--primary-blue);
+            border-radius: 12px;
+            padding: 15px 16px;
+        }
+        .caso-card.critico { border-left-color: #dc2626; background: #fef2f2; }
+        .caso-card.alerta-media { border-left-color: var(--accent-gold); background: #fffbeb; }
+        .caso-card.limpio { border-left-color: #16a34a; background: #f0fdf4; }
+        .caso-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #e0e7ff;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+        .caso-card.critico .caso-badge { background: #fee2e2; color: #b91c1c; }
+        .caso-card.alerta-media .caso-badge { background: #fef3c7; color: #b45309; }
+        .caso-card.limpio .caso-badge { background: #dcfce7; color: #15803d; }
+        .caso-titulo {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+        .caso-desc {
+            font-size: 0.85rem;
+            color: #334155;
+            margin-bottom: 8px;
+            line-height: 1.45;
+        }
+        .caso-leccion {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #1e293b;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 7px;
+        }
+
         /* Tabla estática indexable para buscadores e IAs */
         .tabla-wrap {
             overflow-x: auto;
@@ -332,12 +382,12 @@
         <div class="article-header">
             <span class="badge-tag">📊 OBSERVATORIO VEHICULAR VERIFICAR ECUADOR</span>
             <h1>🚗 Radiografía de riesgos en autos y motos usadas en Ecuador (2026)</h1>
-             <!-- Destacado de Servicio Independiente (Ataque a la keyword "página privada") -->
-        <div style="background-color: #eef2ff; border-left: 4px solid #1d4099; padding: 10px 14px; margin: 15px 0; border-radius: 0 6px 6px 0; text-align: left;">
-            <p style="margin: 0; color: #1e293b; font-size: 0.9rem; line-height: 1.4;">
-                🔒 <strong style="color: #1d4099;">Servicio de auditoría privada e independiente:</strong> Verificamos registros oficiales para entregarte un reporte consolidado en minutos.
-            </p>
-        </div>
+            <!-- Destacado de Servicio Independiente -->
+            <div style="background-color: #eef2ff; border-left: 4px solid #1d4099; padding: 10px 14px; margin: 15px 0; border-radius: 0 6px 6px 0; text-align: left;">
+                <p style="margin: 0; color: #1e293b; font-size: 0.9rem; line-height: 1.4;">
+                    🔒 <strong style="color: #1d4099;">Servicio de auditoría privada e independiente:</strong> Verificamos registros oficiales para entregarte un reporte consolidado en minutos.
+                </p>
+            </div>
 
             <p style="margin: 8px 0 0 0; color: #1d4099; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.02em; text-align: center;">
                 VerifiCar | Ecuador  "Datos que precisan, resultados que aceleran."
@@ -385,6 +435,43 @@
             </div>
         </div>
 
+        <!-- Nuevo Bloque: Casos Reales Anonimizados -->
+        <div class="bloque-obs">
+            <h2><i class="fa-solid fa-magnifying-glass-dollar"></i> 🔍 Casos reales anonimizados de la muestra</h2>
+            <p style="margin:0 0 12px 0; color:#334155; font-size:0.92rem;">
+                Detrás de cada porcentaje hay escenarios reales que se repiten en la compraventa de autos y motos usadas en Ecuador:
+            </p>
+            <div class="casos-grid">
+                <div class="caso-card critico">
+                    <span class="caso-badge">🔴 Pico más alto · $1,160.19</span>
+                    <div class="caso-titulo">El efecto "bola de nieve" en automóvil</div>
+                    <div class="caso-desc">Al cruzar registros oficiales aparecieron juntos: matrícula y rodaje atrasados, tasa SPPAT, impuesto a la propiedad, tasas ANT, recargo por calendarización, RTV, impuesto de transferencia y multas por convocatoria, mal parqueo y pico y placa.</div>
+                    <div class="caso-leccion">💡 Lección: Auditar antes te da argumentos concretos para exigir saneamiento o descontar el valor del precio.</div>
+                </div>
+
+                <div class="caso-card alerta-media">
+                    <span class="caso-badge">🟡 Traba de bajo monto · $29.28</span>
+                    <div class="caso-titulo">Monto chico, traspaso frenado en moto</div>
+                    <div class="caso-desc">Motocicleta con un valor total menor a $30, pero con impuesto al valor de transferencia de dominio pendiente y una multa condicional AMT activa.</div>
+                    <div class="caso-leccion">💡 Lección: Incluso en compras económicas, un trámite inconcluso o multa condicional te complica el cambio de dueño.</div>
+                </div>
+
+                <div class="caso-card critico">
+                    <span class="caso-badge">⚠️ Alerta crítica · Estado rojo</span>
+                    <div class="caso-titulo">Placa sin registro activo antes de negociar</div>
+                    <div class="caso-desc">Durante la verificación preventiva de un vehículo ofertado se detectó una inconsistencia registral crítica ("placa sin registro activo").</div>
+                    <div class="caso-leccion">💡 Lección: Frenar una operación a tiempo evita entregar dinero o firmar documentos sobre un bien con bloqueos.</div>
+                </div>
+
+                <div class="caso-card limpio">
+                    <span class="caso-badge">🟢 Sin novedades · 27% de casos</span>
+                    <div class="caso-titulo">Compra respaldada y lista para cerrar</div>
+                    <div class="caso-desc">6 automóviles y 1 motocicleta de la muestra salieron completamente limpios ("en verde"), sin valores pendientes ni alertas al momento de la revisión.</div>
+                    <div class="caso-leccion">💡 Lección: Confirmar que todo está al día te permite negociar y firmar con total tranquilidad.</div>
+                </div>
+            </div>
+        </div>
+
         <!-- Resumen estático estructurado (facilita indexación en Google e IAs sin depender de JS) -->
         <div class="bloque-obs">
             <h2><i class="fa-solid fa-table"></i> 📑 Síntesis estadística del Observatorio (2026)</h2>
@@ -403,17 +490,17 @@
                     <tbody>
                         <tr>
                             <td><strong>Rezagos de matrícula, RTV o tasas</strong></td>
-                            <td><strong>62%</strong> (16/26)</td>
+                            <td><strong>58%</strong> (15/26)</td>
                             <td>Recargos por calendarización, RTV/sticker pendiente, SPPAT, rodaje y tasas ANT.</td>
                         </tr>
                         <tr>
                             <td><strong>Multas o citaciones en GADs / tránsito</strong></td>
-                            <td><strong>27%</strong> (7/26)</td>
+                            <td><strong>31%</strong> (8/26)</td>
                             <td>Fotocontrol EMOV, multas AMT (incluyendo condicional), pico y placa y convocatoria RTV.</td>
                         </tr>
                         <tr>
                             <td><strong>Transferencia de dominio sin cerrar</strong></td>
-                            <td><strong>15%</strong> (4/26)</td>
+                            <td><strong>19%</strong> (5/26)</td>
                             <td>Impuesto al valor de transferencia pendiente de pago o cierre (incluye motocicletas).</td>
                         </tr>
                         <tr>
@@ -432,12 +519,12 @@
         </div>
 
         <div class="bloque-obs">
-            <h2><i class="fa-solid fa-shield-check"></i> 🛡️ Metodología, fuente y protección de datos</h2>
+            <h2><i class="fa-solid fa-shield-check"></i> 🛡️ Metodología, fuente y alcance de la muestra</h2>
             <p style="margin:0 0 12px 0; color:#334155; font-size:0.94rem;">
-                <strong>Fuente:</strong> VerifiCar Ecuador — Observatorio de Auditorías Vehiculares Preventivas (Cuenca, Ecuador, 2026). Las cifras reflejan la frecuencia relativa de hallazgos verificados en consultas reales antes de compraventa. Jamás se publican placas, números de chasis, nombres ni información personal.
+                <strong>Nota metodológica:</strong> Los indicadores del <em>Observatorio VerifiCar Ecuador</em> corresponden a una muestra exploratoria real y anonimizada de <strong>26 auditorías preventivas</strong> (24 automóviles y 2 motocicletas) realizadas en Cuenca y distintas provincias sobre registros públicos oficiales durante 2026. No representan una estadística censal de todo el parque automotor del país, sino casos reales evaluados antes o durante procesos de compraventa, y se actualizan de forma periódica conforme se incorporan nuevas verificaciones. Jamás se publican placas, números de chasis, nombres ni datos personales.
             </p>
             <div class="nota-privacidad">
-                <strong>💡 Criterio de lectura:</strong> Cada indicador muestra qué proporción de los vehículos revisados presentó ese tipo de observación. Un mismo vehículo puede acumular más de una novedad (por ejemplo, matrícula vencida junto con citaciones de tránsito).
+                <strong>💡 Criterio de lectura:</strong> Cada indicador muestra qué proporción de los vehículos revisados presentó ese tipo de observación. Un mismo vehículo puede acumular más de una novedad (por ejemplo, matrícula vencida junto con citaciones de tránsito y traspaso sin cerrar).
             </div>
         </div>
 
@@ -445,10 +532,10 @@
             <i class="fa-brands fa-whatsapp" style="margin-right: 8px;"></i>  VerifiCar una placa antes de comprar
         </a>
         <p style="margin: 8px 0 0 0; color: #1d4099; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.02em; text-align: center;">
-                VerifiCar | Ecuador  "Datos que precisan, resultados que aceleran."
-            </p>
+            VerifiCar | Ecuador  "Datos que precisan, resultados que aceleran."
+        </p>
 
-               <!-- Firma de Autor o Nota de Edición Oculta colocada debajo del botón -->
+        <!-- Firma de Autor -->
         <div style="margin: 25px 0 30px 0; padding: 15px; background: #f8fafc; border-left: 4px solid #1d4099; border-radius: 0 8px 8px 0; font-size: 0.85em; color: #64748b;">
             <p style="margin: 0; text-align: left;">
                 <i class="fa-solid fa-pen-nib" style="color: #1d4099; margin-right: 5px;"></i>
@@ -463,31 +550,31 @@
         </div>
     </section>
 
-<footer style="width: 100%; padding: 50px 20px; color: #555; font-size: 0.95em; border-top: 3px solid #1d4099; margin-top: 60px; background-color: #f4f4f4; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box;">
-    <div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; text-align: center;">
-        <p style="margin: 0 0 10px 0; font-size: 1.2em; color: #1a1a1a; text-align: center; width: 100%;"><strong>VerifiCar | Ecuador</strong></p>
-        <p style="margin: 0 0 20px 0; text-align: center; width: 100%;">Reportes vehiculares confiables.</p>
-        
-        <p style="margin: 10px 0; text-align: center; width: 100%;">¿Consultas? Escríbenos a: <br><a href="mailto:contacto@verificarecuador.com" style="color: #1d4099; font-weight: bold; text-decoration: none; font-size: 1.1em;">contacto@verificarecuador.com</a></p>
-        
-        <p style="margin: 20px 0 10px 0; color: #777; line-height: 1.6; padding: 0 10px; text-align: center; width: 100%;"><i class="fa-solid fa-lock" style="margin-right: 8px;"></i>Protegemos tu privacidad: Toda la información proporcionada es confidencial.</p>
-        
-        <!-- Texto de Protección Legal / Propiedad Intelectual -->
-        <p style="margin: 10px 0; font-size: 0.78em; color: #888; line-height: 1.4; padding: 0 10px; text-align: center; width: 100%;">
-            Todo el contenido, código, guías técnicas, artículos y estructura legal están protegidos bajo la Ley de Propiedad Intelectual del Ecuador. Queda prohibida la reproducción parcial o total, copia o extracción no autorizada de estos contenidos. El plagio o uso no autorizado en otros dominios será objeto de acciones legales ante el SENADI y denuncias de infracción de derechos de autor (DMCA / baja de dominio).
-        </p>
+    <footer style="width: 100%; padding: 50px 20px 85px 20px; color: #555; font-size: 0.95em; border-top: 3px solid #1d4099; margin-top: 60px; background-color: #f4f4f4; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box;">
+        <div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <p style="margin: 0 0 10px 0; font-size: 1.2em; color: #1a1a1a; text-align: center; width: 100%;"><strong>VerifiCar | Ecuador</strong></p>
+            <p style="margin: 0 0 20px 0; text-align: center; width: 100%;">Reportes vehiculares confiables.</p>
+            
+            <p style="margin: 10px 0; text-align: center; width: 100%;">¿Consultas? Escríbenos a: <br><a href="mailto:contacto@verificarecuador.com" style="color: #1d4099; font-weight: bold; text-decoration: none; font-size: 1.1em;">contacto@verificarecuador.com</a></p>
+            
+            <p style="margin: 20px 0 10px 0; color: #777; line-height: 1.6; padding: 0 10px; text-align: center; width: 100%;"><i class="fa-solid fa-lock" style="margin-right: 8px;"></i>Protegemos tu privacidad: Toda la información proporcionada es confidencial.</p>
+            
+            <!-- Texto de Protección Legal / Propiedad Intelectual -->
+            <p style="margin: 10px 0; font-size: 0.78em; color: #888; line-height: 1.4; padding: 0 10px; text-align: center; width: 100%;">
+                Todo el contenido, código, guías técnicas, artículos y estructura legal están protegidos bajo la Ley de Propiedad Intelectual del Ecuador. Queda prohibida la reproducción parcial o total, copia o extracción no autorizada de estos contenidos. El plagio o uso no autorizado en otros dominios será objeto de acciones legales ante el SENADI y denuncias de infracción de derechos de autor (DMCA / baja de dominio).
+            </p>
 
-        <div style="margin: 20px 0; display: flex; justify-content: center; width: 100%;">
-            <a href="https://www.facebook.com/VerifiCarEcuador/" title="Visítanos en Facebook" style="text-decoration: none; color: #1877F2; display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; background: #fff; border-radius: 50px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);"><i class="fa-brands fa-facebook" style="font-size: 1.5rem;"></i><span style="font-weight: bold; color: #1d4099;">VerifiCarEcuador</span></a>
+            <div style="margin: 20px 0; display: flex; justify-content: center; width: 100%;">
+                <a href="https://www.facebook.com/VerifiCarEcuador/" title="Visítanos en Facebook" style="text-decoration: none; color: #1877F2; display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; background: #fff; border-radius: 50px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);"><i class="fa-brands fa-facebook" style="font-size: 1.5rem;"></i><span style="font-weight: bold; color: #1d4099;">VerifiCarEcuador</span></a>
+            </div>
+            
+            <!-- Copyright y Ubicación -->
+            <p style="margin-top: 15px; font-size: 0.85em; color: #999; text-align: center; width: 100%;">&copy; 2026 VerifiCar Ecuador. Todos los derechos reservados.</p>
+            <p style="margin-top: 5px; font-size: 0.8em; color: #aaa; text-align: center; width: 100%;"><i class="fa-solid fa-location-dot" style="color: #e53e3e; margin-right: 4px;"></i> Operado desde Cuenca, Ecuador</p>
         </div>
-        
-        <!-- Copyright y Ubicación -->
-        <p style="margin-top: 15px; font-size: 0.85em; color: #999; text-align: center; width: 100%;">&copy; 2026 VerifiCar Ecuador. Todos los derechos reservados.</p>
-        <p style="margin-top: 5px; font-size: 0.8em; color: #aaa; text-align: center; width: 100%;"><i class="fa-solid fa-location-dot" style="color: #e53e3e; margin-right: 4px;"></i> Operado desde Cuenca, Ecuador</p>
-    </div>
-</footer>
+    </footer>
 
-  <!-- Botón Flotante WhatsApp -->
+    <!-- Botón Flotante WhatsApp -->
     <a href="https://wa.me/593992661432?text=Hola,%20verificar%20Ecuador%20quiero%20consultar%20sobre%20el%20reporte%20de%20un%20vehículo.%20Esta%20es%20mi%20placa" 
        target="_blank" 
        style="position: fixed; bottom: 20px; right: 20px; background-color: #25D366; color: white; padding: 12px 18px; border-radius: 30px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 1000; font-family: sans-serif; font-size: 14px; display: flex; align-items: center; gap: 8px;">
@@ -496,8 +583,6 @@
        </svg>
        VerifiCar Placa
     </a>
-        
-    </section>
 
     <script>
     // Tus 26 auditorías reales anonimizadas (VerifiCar Ecuador - 2026)
@@ -563,6 +648,7 @@
 
     function construirCorte(clave, etiqueta, nota) {
         const conteos = procesarBitacora(bitacoraReal[clave] || []);
+        const pctMat = Math.round((conteos.matricula / Math.max(1, conteos.total)) * 100);
         return {
             etiqueta,
             totalCases: conteos.total,
@@ -572,7 +658,7 @@
                     id: "matricula",
                     nombre: "📋 Rezagos de matrícula, RTV, calendarización o tasas anuales",
                     casos: conteos.matricula,
-                    impacto: "Es el hallazgo más frecuente (62%): rubros de SRI/ANT, recargos por calendarización, RTV o tasas pendientes que en los casos auditados han sumado desde $46 hasta más de $1.160.",
+                    impacto: `Es el hallazgo más frecuente (${pctMat}%): rubros de SRI/ANT, recargos por calendarización, RTV o tasas pendientes que en los casos auditados han sumado desde $46 hasta más de $1.160.`,
                     guiaHref: "calendario-matriculacion.html",
                     guiaTexto: "📖 Leer calendario y recargos de matriculación →"
                 },
