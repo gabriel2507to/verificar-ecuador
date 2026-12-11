@@ -14,7 +14,7 @@
             --bg-light: #f4f7f6;
             --white: #ffffff;
         }
-        * { box-sizing: border-box; }
+        *, *::before, *::after { box-sizing: border-box; }
         body { font-family: 'Inter', -apple-system, sans-serif; margin: 0; padding: 0; color: var(--text-dark); background-color: var(--bg-light); line-height: 1.6; }
         nav { display: flex; justify-content: center; align-items: center; padding: 15px 20px; background: var(--white); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
         .logo img { height: 45px; width: auto; display: block; }
@@ -55,20 +55,44 @@
         </div>
         <div class="bloque-guia">
             <h2><i class="fa-solid fa-calendar-days"></i> 1. El calendario de matriculación vehicular</h2>
-            <p>En Ecuador, el proceso de matriculación se rige por el último dígito de la placa del automotor (por ejemplo, placa terminada en 1 corresponde al mes de marzo, en 2 a abril, y así sucesivamente hasta noviembre). Realizar el trámite fuera del periodo asignado genera multas acumulativas tanto en los GADs cantonales como en la ANT.</p>
+            <p>En Ecuador, la matriculación anual se rige por el último dígito de la placa: dígito 1 en febrero, dígito 2 en marzo y así sucesivamente hasta el dígito 0 en noviembre, quedando diciembre para rezagados con recargo. Hacer el trámite fuera del mes asignado o con años anteriores pendientes genera multas por calendarización y bloquea el avance del proceso.</p>
         </div>
         <div class="bloque-guia">
             <h2><i class="fa-solid fa-check-to-slot"></i> 2. Requisitos indispensables previos a la RTV</h2>
-            <p>Para aprobar la Revisión Técnica Vehicular (RTV) y obtener la especie de matrícula actualizada, debes cumplir con los siguientes puntos clave:</p>
-            <p>• Comprobante de pago de la matrícula anual y rodaje municipal.<br>
-            • Cero multas pendientes en ANT y entidades locales.<br>
-            • Aprobación de la inspección mecánica (gases, frenos, suspensión y luces).<br>
-            • Kit de seguridad completo (botiquín, triángulos, extintor vigente).</p>
+            <p>Para aprobar la Revisión Técnica Vehicular (RTV) y obtener la matrícula actualizada, debes cumplir con los siguientes puntos clave:</p>
+            <p>• Comprobante de pago de la matrícula anual, impuestos/tasas correspondientes y rodaje municipal.<br>
+- Cero multas o valores pendientes en ANT, SRI y entidades o GADs de tránsito correspondientes.<br>
+- Aprobación de la inspección técnico-mecánica y de emisiones (gases, frenos, suspensión, dirección y luces).<br>
+- Cédula o documento habilitante, especie de matrícula o certificado correspondiente y elementos de seguridad exigidos en el control.</p>
         </div>
         <div class="bloque-guia">
-            <h2><i class="fa-solid fa-shield-halved"></i> 3. ¿Qué pasa si el carro tiene multas de dueño anterior?</h2>
-            <p>Si acabas de adquirir un vehículo usado y descubres valores pendientes de matriculación o multas de años anteriores, recuerda que el sistema no te permitirá matricular hasta saldar el total. Tal como advierten los <a href="https://verificarecuador.com/" target="_blank" style="color: #1d4099; text-decoration: none; font-weight: 600;">estándares de auditoría de VerifiCar Ecuador</a>, la auditoría previa de la placa es tu mejor herramienta defensiva.</p>
+            <h2><i class="fa-solid fa-shield-halved"></i> 3. ¿Qué pasa si el carro tiene multas o trámites pendientes del dueño anterior?</h2>
+            <p>Si acabas de adquirir un vehículo usado y descubres valores pendientes de matriculación, recargos o multas de periodos anteriores, el sistema no permitirá cerrar la matrícula o el traspaso hasta regularizar el total. Recuerda además que el cambio de propietario debe registrarse dentro del plazo legal de 30 días (<strong>Art. 102 LOTTTSV</strong> y <strong>Art. 392, numeral 13 del COIP</strong>). Tal como advierten los <a href="https://verificarecuador.com/" target="_blank" style="color: #1d4099; text-decoration: none; font-weight: 600;">estándares de auditoría de VerifiCar Ecuador</a>, verificar la placa antes de pagar evita asumir deudas ajenas.</p>
         </div>
+
+        <!-- Preguntas Frecuentes Nivel Pro -->
+        <div style="margin: 40px 0; background: #ffffff; padding: 30px; border-radius: 15px; border: 1px solid #e0e0e0; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+            <div style="text-align: center; margin-bottom: 25px;">
+                <i class="fa-solid fa-shield-halved" style="font-size: 45px; color: #1d4099; margin-bottom: 10px;"></i>
+                <h3 style="color: #1d4099; margin: 0;">Lo que pocos te cuentan sobre la matrícula de un vehículo usado</h3>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <strong style="color: #1d4099;">¿Si compro un carro en un mes distinto al de su último dígito, ya me toca pagar multa por calendarización?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">No necesariamente por la fecha de compra en sí, sino por si el vehículo no cumplió con su calendarización anual correspondiente o arrastra rezagos de periodos anteriores. Lo clave es revisar en qué mes le tocaba matricular y si ya cumplió ese ciclo en el año.</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <strong style="color: #1d4099;">¿Si ya firmamos el contrato o reconocimos firmas en notaría, ya aparezco como dueño en los registros?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">No todavía. El contrato respalda el acuerdo entre las partes, pero para figurar como propietario en el registro vehicular debes completar el traspaso dentro del plazo legal de 30 días (<strong>Art. 102 LOTTTSV</strong> y <strong>Art. 392, numeral 13 del COIP</strong>). Mientras no se registre, el vehículo sigue apareciendo a nombre del dueño anterior.</p>
+            </div>
+
+            <div>
+                <strong style="color: #1d4099;">¿Cómo verificar la situación de la placa antes de comprar o matricular?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Puedes consultar por tu cuenta en los portales oficiales del SRI, la ANT y el GAD o entidad de tránsito correspondiente. Si no quieres consultar uno por uno sin tener claro qué significa cada dato, <a href="https://verificarecuador.com/" target="_blank" style="color: #1d4099; text-decoration: none; font-weight: 600;">VerifiCar Ecuador</a> revisa la placa y te entrega un desglose unificado y claro para que entiendas deudas, multas o bloqueos a tiempo.</p>
+            </div>
+        </div>
+
         <a href="https://wa.me/593992661432?text=Hola%20VerifiCar%20Ecuador%2C%20le%C3%AD%20tu%20gu%C3%ADa%20sobre%20matr%C3%ADcula%20y%20me%20gustar%C3%ADa%20verificar%20una%20placa.%20S%C3%A9%20que%20el%20reporte%20en%20PDF%20cuesta%20%245.00" target="_blank" class="btn-cta">
     <i class="fa-brands fa-whatsapp" style="margin-right: 8px; font-size: 1.2rem;"></i> ¿Dudas con la matrícula? VerifiCa por $5.00
 </a>
@@ -83,6 +107,19 @@
                 <strong>Nota técnica:</strong> Artículo redactado y verificado por el equipo de análisis legal de 
                 <a href="https://verificarecuador.com/" style="color: #1d4099; font-weight: bold; text-decoration: none;">VerifiCar Ecuador</a> 
                 en Cuenca, Ecuador. Queda prohibida su reproducción sin atribución de origen.
+            </p>
+        </div>
+
+        <!-- Conexión interna hacia Calculadora de Costos y Transferencia de Dominio -->
+        <div style="margin: 25px 0; padding: 20px 22px; background: #ffffff; border-radius: 15px; border: 1px solid #dbeafe; border-left: 5px solid #f59e0b; box-shadow: 0 4px 10px rgba(29, 64, 153, 0.05);">
+            <h3 style="margin: 0 0 8px 0; color: #1d4099; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-calculator" style="color: #d97706;"></i> ¿Vas a matricular o transferir un vehículo? Calcula tu margen real antes de pagar
+            </h3>
+            <p style="margin: 0; color: #333; font-size: 0.92rem; text-align: justify;">
+                Antes de entregar dinero o asumir una matrícula atrasada, estima cuánto debes reservar en nuestra
+                <a href="costo-tramites.html" style="color: #1d4099; font-weight: 700; text-decoration: underline;">Calculadora de Costos y Trámites Vehiculares</a>
+                y revisa el proceso en nuestra
+                <a href="transferencia-dominio-vehicular-ecuador.html" style="color: #1d4099; font-weight: 700; text-decoration: underline;">Guía Paso a Paso para la Transferencia de Dominio</a>.
             </p>
         </div>
 
