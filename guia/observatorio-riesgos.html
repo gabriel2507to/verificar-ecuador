@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radiografía de Riesgos en Autos Usados en Ecuador (2026) | VerifiCar Ecuador</title>
+    <meta name="description" content="Estadísticas reales de 2026 sobre autos y motos usadas en Ecuador: 73% presentó deudas o alertas ocultas (promedio $269.73 y picos de hasta $1,160.19).">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Datos estructurados para Google e IAs (Dataset + Preguntas Frecuentes) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Dataset",
+          "name": "Observatorio de Riesgos en Vehículos Usados en Ecuador (2026)",
+          "description": "Estadísticas agregadas y anonimizadas sobre multas en GADs (EMOV, AMT), rezagos de matrícula y RTV, impuestos de transferencia pendientes y alertas registrales en autos y motocicletas auditadas en Ecuador durante 2026.",
+          "url": "https://verificarecuador.com/guia/observatorio-riesgos.html",
+          "keywords": [
+            "estadísticas autos usados Ecuador",
+            "multas ocultas vehículos Ecuador",
+            "rezagos matriculación RTV Ecuador",
+            "auditoría vehicular Ecuador"
+          ],
+          "creator": {
+            "@type": "Organization",
+            "name": "VerifiCar Ecuador",
+            "url": "https://verificarecuador.com/"
+          },
+          "spatialCoverage": {
+            "@type": "Place",
+            "name": "Ecuador"
+          },
+          "temporalCoverage": "2026",
+          "isAccessibleForFree": true,
+          "variableMeasured": [
+            "Rezagos de matrícula, RTV, calendarización o tasas anuales (62%)",
+            "Citaciones de tránsito o multas en GADs como EMOV y AMT (27%)",
+            "Impuesto de transferencia pendiente o traspasos sin cerrar (15%)",
+            "Alertas críticas registrales o placa sin registro (4%)",
+            "Monto promedio de deuda detectada en vehículos con novedades ($269.73 USD)"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué porcentaje de autos y motos usadas en Ecuador tienen deudas o alertas ocultas?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Según el corte acumulado de 2026 de VerifiCar Ecuador sobre 26 auditorías preventivas, el 73% de los vehículos revisados presentó algún valor pendiente, recargo o alerta registral, y solo el 27% salió completamente limpio."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cuánto dinero suele deber un vehículo usado con novedades en Ecuador?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "En los casos con valores pendientes analizados en 2026 por VerifiCar Ecuador, la deuda acumulada promedia $269.73 USD, con registros que van desde $29.28 USD hasta $1,160.19 USD por recargos de calendarización, RTV, tasas anuales y citaciones."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cuál es el problema más común al revisar una placa antes de comprar en Ecuador?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Los rezagos de matrícula, Revisión Técnica Vehicular (RTV), recargos por calendarización y tasas anuales representan el hallazgo más frecuente (62% de los casos), seguidos por citaciones de tránsito en GADs como EMOV o AMT (27%) y transferencias de dominio sin cerrar (15%)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary-blue: #1d4099;
+            --accent-gold: #f59e0b;
+            --text-dark: #1a1a1a;
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; margin: 0; padding: 0; color: var(--text-dark); background-color: var(--bg-light); line-height: 1.6; }
+        nav { display: flex; justify-content: center; align-items: center; padding: 15px 20px; background: var(--white); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .logo img { height: 45px; width: auto; display: block; }
+        .container { max-width: 720px; margin: 40px auto; padding: 0 20px; }
+        .article-header { text-align: center; margin-bottom: 26px; }
+        .badge-tag { display: inline-block; background: #e0e7ff; color: var(--primary-blue); font-size: 0.85rem; font-weight: 700; padding: 6px 14px; border-radius: 20px; margin-bottom: 12px; }
+        h1 { color: var(--primary-blue); margin: 0 0 10px 0; font-size: 1.75rem; line-height: 1.3; }
+        .meta-obs { font-size: 0.85rem; color: #64748b; }
+
+        /* Tarjetas KPI superiores */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .kpi-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 16px 18px;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid var(--primary-blue);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+        .kpi-card.alerta { border-top-color: #dc2626; }
+        .kpi-card.oro { border-top-color: var(--accent-gold); }
+        .kpi-valor {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+        .kpi-card.alerta .kpi-valor { color: #b91c1c; }
+        .kpi-card.oro .kpi-valor { color: #b45309; }
+        .kpi-titulo {
+            font-size: 0.83rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 3px;
+        }
+        .kpi-sub {
+            font-size: 0.78rem;
+            color: #64748b;
+            line-height: 1.35;
+        }
+
+        .bloque-obs {
+            background: var(--white);
+            padding: 26px;
+            border-radius: 15px;
+            margin-bottom: 24px;
+            border-left: 5px solid var(--primary-blue);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+        h2 { color: var(--primary-blue); margin-top: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+
+        .controles-periodo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .btn-periodo {
+            background: #f1f5f9;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-periodo.activo {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border-color: var(--primary-blue);
+        }
+
+        .resumen-muestra {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 0.88rem;
+            color: #334155;
+            margin-bottom: 18px;
+        }
+
+        .barra-item {
+            margin-bottom: 14px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #fcfcfd;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .barra-item:hover, .barra-item.activa {
+            border-color: var(--primary-blue);
+            background: #f8faff;
+        }
+        .barra-cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+        .metrica-derecha {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            font-size: 0.84rem;
+        }
+        .delta-badge {
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+        .delta-sube { background: #fef2f2; color: #b91c1c; }
+        .delta-baja { background: #f0fdf4; color: #15803d; }
+        .delta-igual { background: #f1f5f9; color: #475569; }
+        .barra-pista {
+            width: 100%;
+            height: 11px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .barra-relleno {
+            height: 100%;
+            background: var(--primary-blue);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        .ficha-hallazgo {
+            margin-top: 14px;
+            background: #f8fafc;
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 0 10px 10px 0;
+            padding: 14px 15px;
+            font-size: 0.89rem;
+            color: #1e293b;
+        }
+        .ficha-acciones {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.84rem;
+        }
+        .ficha-acciones a {
+            color: var(--primary-blue);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .ficha-acciones a:hover { text-decoration: underline; }
+
+        /* Tabla estática indexable para buscadores e IAs */
+        .tabla-wrap {
+            overflow-x: auto;
+            margin-top: 12px;
+        }
+        .tabla-obs {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.87rem;
+        }
+        .tabla-obs th {
+            background: #eef2ff;
+            color: var(--primary-blue);
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 2px solid #cbd5e1;
+        }
+        .tabla-obs td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+            vertical-align: top;
+        }
+        .tabla-obs tr:last-child td { border-bottom: none; }
+
+        .fila-placa-obs {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .input-placa-obs {
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            max-width: 145px;
+            width: 100%;
+            background: #ffffff;
+            color: #1a1a1a;
+        }
+
+        .nota-privacidad {
+            background: #fffbe2;
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 16px 18px;
+            font-size: 0.88rem;
+            color: #78350f;
+        }
+
+        .btn-cta {
+            display: block;
+            text-align: center;
+            background: var(--primary-blue);
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 30px;
+            box-shadow: 0 4px 12px rgba(29, 64, 153, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo"><a href="index5.html"><img src="../img/verifiCarlogo.png" alt="VerifiCar Logo"></a></div>
+    </nav>
+
+    <section class="container">
+        <div class="article-header">
+            <span class="badge-tag">📊 OBSERVATORIO VEHICULAR VERIFICAR ECUADOR</span>
+            <h1>🚗 Radiografía de riesgos en autos y motos usadas en Ecuador (2026)</h1>
+            <div class="meta-obs">🔒 Muestra real anonimizada (n = 26 auditorías) | 🗓️ Actualización 2026</div>
+        </div>
+
+        <!-- KPIs con datos duros reales -->
+        <div class="kpi-grid">
+            <div class="kpi-card alerta">
+                <div class="kpi-valor">73%</div>
+                <div class="kpi-titulo">Con deudas o alertas</div>
+                <div class="kpi-sub">19 de 26 vehículos auditados presentaron valores pendientes o alertas; solo el 27% salió limpio.</div>
+            </div>
+            <div class="kpi-card oro">
+                <div class="kpi-valor">$269.73</div>
+                <div class="kpi-titulo">Deuda promedio detectada</div>
+                <div class="kpi-sub">Entre los 18 casos con valores impagos, el monto acumulado sumó $4,855.11 USD.</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-valor">$1,160.19</div>
+                <div class="kpi-titulo">Pico máximo en un vehículo</div>
+                <div class="kpi-sub">Rango real hallado: desde $29.28 (en motocicleta) hasta $1,160.19 (en automóvil).</div>
+            </div>
+        </div>
+
+        <div class="bloque-obs">
+            <h2><i class="fa-solid fa-chart-column"></i> 📈 Tendencias por corte de auditoría</h2>
+
+            <div class="controles-periodo">
+                <button type="button" class="btn-periodo activo" onclick="seleccionarCorte('corte_actual', this)">📅 Muestra acumulada (26 casos)</button>
+                <button type="button" class="btn-periodo" onclick="seleccionarCorte('corte_previo', this)">🕒 Primer bloque (13 casos)</button>
+            </div>
+
+            <div id="resumen-corte" class="resumen-muestra"></div>
+            <div id="lista-metricas"></div>
+            <div id="ficha-hallazgo" class="ficha-hallazgo"></div>
+
+            <div class="fila-placa-obs">
+                <div style="display:flex; align-items:center; gap:8px; flex:1 1 170px;">
+                    <label for="placa-obs" style="font-size:0.8rem; font-weight:700; color:#334155;">🚘 Placa:</label>
+                    <input id="placa-obs" type="text" maxlength="10" placeholder="Ej. ABA-1024" class="input-placa-obs" oninput="actualizarEnlaceObs()">
+                </div>
+                <a id="link-wa-obs" href="#" target="_blank" style="color:#1d4099; font-weight:800; text-decoration:none; font-size:0.88rem;">💬 VerifiCar esta placa por WhatsApp →</a>
+            </div>
+        </div>
+
+        <!-- Resumen estático estructurado (facilita indexación en Google e IAs sin depender de JS) -->
+        <div class="bloque-obs">
+            <h2><i class="fa-solid fa-table"></i> 📑 Síntesis estadística del Observatorio (2026)</h2>
+            <p style="margin:0 0 10px 0; color:#334155; font-size:0.92rem;">
+                Resumen consolidado de las <strong>26 auditorías preventivas</strong> realizadas por VerifiCar Ecuador (24 automóviles y 2 motocicletas) sobre registros públicos oficiales:
+            </p>
+            <div class="tabla-wrap">
+                <table class="tabla-obs">
+                    <thead>
+                        <tr>
+                            <th>Indicador analizado</th>
+                            <th>Frecuencia</th>
+                            <th>Detalle observado en reportes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Rezagos de matrícula, RTV o tasas</strong></td>
+                            <td><strong>62%</strong> (16/26)</td>
+                            <td>Recargos por calendarización, RTV/sticker pendiente, SPPAT, rodaje y tasas ANT.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Multas o citaciones en GADs / tránsito</strong></td>
+                            <td><strong>27%</strong> (7/26)</td>
+                            <td>Fotocontrol EMOV, multas AMT (incluyendo condicional), pico y placa y convocatoria RTV.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transferencia de dominio sin cerrar</strong></td>
+                            <td><strong>15%</strong> (4/26)</td>
+                            <td>Impuesto al valor de transferencia pendiente de pago o cierre (incluye motocicletas).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Alertas registrales críticas</strong></td>
+                            <td><strong>4%</strong> (1/26)</td>
+                            <td>Placa sin registro activo ("estado rojo") detectado antes de la negociación.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vehículos sin novedades ("en verde")</strong></td>
+                            <td><strong>27%</strong> (7/26)</td>
+                            <td>6 automóviles y 1 motocicleta sin valores pendientes ni alertas al momento de auditar.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="bloque-obs">
+            <h2><i class="fa-solid fa-shield-check"></i> 🛡️ Metodología, fuente y protección de datos</h2>
+            <p style="margin:0 0 12px 0; color:#334155; font-size:0.94rem;">
+                <strong>Fuente:</strong> VerifiCar Ecuador — Observatorio de Auditorías Vehiculares Preventivas (Cuenca, Ecuador, 2026). Las cifras reflejan la frecuencia relativa de hallazgos verificados en consultas reales antes de compraventa. Jamás se publican placas, números de chasis, nombres ni información personal.
+            </p>
+            <div class="nota-privacidad">
+                <strong>💡 Criterio de lectura:</strong> Cada indicador muestra qué proporción de los vehículos revisados presentó ese tipo de observación. Un mismo vehículo puede acumular más de una novedad (por ejemplo, matrícula vencida junto con citaciones de tránsito).
+            </div>
+        </div>
+
+        <a href="https://wa.me/593992661432?text=Hola,%20VerifiCar%20Ecuador%20vi%20la%20radiografía%20de%20riesgos%20y%20quiero%20auditar%20un%20vehículo" target="_blank" class="btn-cta">
+            <i class="fa-brands fa-whatsapp" style="margin-right: 8px;"></i>  VerifiCar una placa antes de comprar
+        </a>
+
+        <div style="margin-top: 28px; text-align: center;">
+            <a href="index5.html" style="color: var(--primary-blue); font-weight: 600; text-decoration: none;">
+                <i class="fa-solid fa-arrow-left"></i> Volver a Artículos y Guías
+            </a>
+        </div>
+    </section>
+
+    <script>
+    // Tus 26 auditorías reales anonimizadas (VerifiCar Ecuador - 2026)
+    const bitacoraReal = {
+        corte_actual: [
+            "AUD-01 | GADs: No | Matricula: No | Traspaso: No | Gravamen: No",
+            "AUD-02 | GADs: Sí | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-03 | GADs: No | Matricula: No | Traspaso: No | Gravamen: No",
+            "AUD-04 | GADs: No | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-05 | GADs: Sí | Matricula: No | Traspaso: No | Gravamen: No",
+            "AUD-06 | GADs: No | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-07 | GADs: No | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-08 | GADs: No | Matricula: Sí | Traspaso: Sí | Gravamen: No",
+            "AUD-09 | GADs: Sí | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-10 | GADs: No | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-11 | GADs: No | Matricula: No | Traspaso: No | Gravamen: No",
+            "AUD-12 | GADs: Sí | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-13 | GADs: No | Matricula: Sí | Traspaso: Sí | Gravamen: No",
+            "AUD-14 | GADs: Sí | Matricula: Sí | Traspaso: Sí | Gravamen: No",
+            "AUD-15 | GADs: No | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-16 | GADs: No | Matricula: Sí | Traspaso: Sí | Gravamen: No",
+            "AUD-17 | GADs: No | Matricula: No | Traspaso: No | Gravamen: No",
+            "AUD-18 | GADs: No | Matricula: No | Traspaso: No | Gravamen: No",
+            "AUD-19 | GADs: No | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-20 | GADs: No | Matricula: No | Traspaso: No | Gravamen: No",
+            "AUD-21 | GADs: Sí | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-22 | GADs: Sí | Matricula: No | Traspaso: No | Gravamen: No",
+            "AUD-23 | GADs: No | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-24 | GADs: Sí | Matricula: No | Traspaso: Sí | Gravamen: No",
+            "AUD-25 | GADs: No | Matricula: No | Traspaso: No | Gravamen: No",
+            "AUD-26 | GADs: No | Matricula: No | Traspaso: No | Gravamen: Sí"
+        ],
+        corte_previo: [
+            "AUD-01 | GADs: No | Matricula: No | Traspaso: No | Gravamen: No",
+            "AUD-02 | GADs: Sí | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-03 | GADs: No | Matricula: No | Traspaso: No | Gravamen: No",
+            "AUD-04 | GADs: No | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-05 | GADs: Sí | Matricula: No | Traspaso: No | Gravamen: No",
+            "AUD-06 | GADs: No | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-07 | GADs: No | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-08 | GADs: No | Matricula: Sí | Traspaso: Sí | Gravamen: No",
+            "AUD-09 | GADs: Sí | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-10 | GADs: No | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-11 | GADs: No | Matricula: No | Traspaso: No | Gravamen: No",
+            "AUD-12 | GADs: Sí | Matricula: Sí | Traspaso: No | Gravamen: No",
+            "AUD-13 | GADs: No | Matricula: Sí | Traspaso: Sí | Gravamen: No"
+        ]
+    };
+
+    function procesarBitacora(lineas) {
+        const total = lineas.length;
+        let gads = 0, matricula = 0, traspaso = 0, alertas = 0;
+
+        lineas.forEach(linea => {
+            if (/GADs:\s*S[íi]/i.test(linea)) gads++;
+            if (/Matr[íi]cula:\s*S[íi]/i.test(linea)) matricula++;
+            if (/Traspaso:\s*S[íi]/i.test(linea)) traspaso++;
+            if (/Gravamen:\s*S[íi]/i.test(linea)) alertas++;
+        });
+
+        return { total, gads, matricula, traspaso, alertas };
+    }
+
+    function construirCorte(clave, etiqueta, nota) {
+        const conteos = procesarBitacora(bitacoraReal[clave] || []);
+        return {
+            etiqueta,
+            totalCases: conteos.total,
+            nota,
+            categorias: [
+                {
+                    id: "matricula",
+                    nombre: "📋 Rezagos de matrícula, RTV, calendarización o tasas anuales",
+                    casos: conteos.matricula,
+                    impacto: "Es el hallazgo más frecuente (62%): rubros de SRI/ANT, recargos por calendarización, RTV o tasas pendientes que en los casos auditados han sumado desde $46 hasta más de $1.160.",
+                    guiaHref: "calendario-matriculacion.html",
+                    guiaTexto: "📖 Leer calendario y recargos de matriculación →"
+                },
+                {
+                    id: "gads",
+                    nombre: "🚨 Citaciones de tránsito o multas en GADs (EMOV, AMT, convocatoria)",
+                    casos: conteos.gads,
+                    impacto: "Infracciones como fotocontrol EMOV, pico y placa, mal parqueo, multas condicionales AMT o multas por convocatoria RTV que muchas veces el comprador no ve al revisar solo el SRI.",
+                    guiaHref: "multas-ant-emov.html",
+                    guiaTexto: "📖 Leer guía de multas ANT y EMOV →"
+                },
+                {
+                    id: "traspaso",
+                    nombre: "📄 Impuesto de transferencia pendiente o traspasos sin cerrar",
+                    casos: conteos.traspaso,
+                    impacto: "Vehículos y motocicletas donde sigue pendiente el pago o cierre de la transferencia de dominio, lo que puede trabar el cambio de propietario si no se pacta antes.",
+                    guiaHref: "costo-tramites.html",
+                    guiaTexto: "🧮 Calcular costos y margen de traspaso →"
+                },
+                {
+                    id: "alertas",
+                    nombre: "⚖️ Alertas críticas registrales (placa sin registro / bloqueos)",
+                    casos: conteos.alertas,
+                    impacto: "Aunque ocurren con menor frecuencia, representan riesgo alto de freno total (como placas sin registro activo o restricciones que impiden operar el vehículo).",
+                    guiaHref: "reserva-de-dominio.html",
+                    guiaTexto: "📖 Leer guía de alertas y gravámenes →"
+                }
+            ]
+        };
+    }
+
+    const cortesObservatorio = {
+        corte_actual: construirCorte(
+            "corte_actual",
+            "📅 Muestra acumulada real (2026)",
+            "Resultados reales sobre 26 reportes preventivos (24 autos y 2 motos) emitidos por VerifiCar Ecuador. Solo el 27% salió completamente limpio ('en verde')."
+        ),
+        corte_previo: construirCorte(
+            "corte_previo",
+            "🕒 Primer bloque de referencia (13 casos)",
+            "Comparativa frente a las primeras 13 auditorías registradas en el año."
+        )
+    };
+
+    let corteSeleccionado = "corte_actual";
+    let categoriaSeleccionadaId = "matricula";
+
+    function seleccionarCorte(clave, btnEl) {
+        corteSeleccionado = clave;
+        document.querySelectorAll(".btn-periodo").forEach(b => b.classList.remove("activo"));
+        if (btnEl) btnEl.classList.add("activo");
+        renderizarObservatorio();
+    }
+
+    function seleccionarCategoria(idCat) {
+        categoriaSeleccionadaId = idCat;
+        renderizarObservatorio();
+    }
+
+    function calcularPct(casos, total) {
+        return Math.min(100, Math.round((casos / Math.max(1, total)) * 100));
+    }
+
+    function renderizarObservatorio() {
+        const datos = cortesObservatorio[corteSeleccionado];
+        const total = Math.max(1, Number(datos.totalCases) || 0);
+        const otroCorte = corteSeleccionado === "corte_actual"
+            ? cortesObservatorio.corte_previo
+            : cortesObservatorio.corte_actual;
+
+        const resumenEl = document.getElementById("resumen-corte");
+        const listaEl = document.getElementById("lista-metricas");
+        const fichaEl = document.getElementById("ficha-hallazgo");
+
+        resumenEl.innerHTML = `<strong>📌 ${datos.etiqueta}:</strong> ${datos.totalCases} revisiones registradas. <span style="color:#64748b;">${datos.nota}</span>`;
+
+        listaEl.innerHTML = datos.categorias.map(cat => {
+            const pct = calcularPct(cat.casos, total);
+            const refOtra = otroCorte && otroCorte.categorias
+                ? otroCorte.categorias.find(o => o.id === cat.id)
+                : null;
+            const pctOtra = refOtra ? calcularPct(refOtra.casos, otroCorte.totalCases) : pct;
+            const diff = pct - pctOtra;
+
+            let deltaHtml = `<span class="delta-badge delta-igual">➖ = 0 pts</span>`;
+            if (diff > 0) {
+                deltaHtml = `<span class="delta-badge delta-sube">🔺 +${diff} pts</span>`;
+            } else if (diff < 0) {
+                deltaHtml = `<span class="delta-badge delta-baja">🔻 ${diff} pts</span>`;
+            }
+
+            const esActiva = cat.id === categoriaSeleccionadaId;
+
+            return `
+                <div class="barra-item ${esActiva ? "activa" : ""}" onclick="seleccionarCategoria('${cat.id}')">
+                    <div class="barra-cabecera">
+                        <span>${cat.nombre}</span>
+                        <span class="metrica-derecha">
+                            ${deltaHtml}
+                            <span>${pct}% (${cat.casos}/${datos.totalCases})</span>
+                        </span>
+                    </div>
+                    <div class="barra-pista">
+                        <div class="barra-relleno" style="width: ${pct}%;"></div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        const activaObj = datos.categorias.find(c => c.id === categoriaSeleccionadaId) || datos.categorias[0];
+        fichaEl.innerHTML = `
+            <div style="font-weight:800; color:#1d4099; margin-bottom:4px;">${activaObj.nombre}</div>
+            <div>${activaObj.impacto}</div>
+            <div class="ficha-acciones">
+                <span>👆 Toca otra barra para comparar su lectura</span>
+                <a href="${activaObj.guiaHref}">${activaObj.guiaTexto}</a>
+            </div>
+        `;
+
+        actualizarEnlaceObs();
+    }
+
+    function actualizarEnlaceObs() {
+        const placa = document.getElementById("placa-obs").value.trim().toUpperCase();
+        const link = document.getElementById("link-wa-obs");
+        const refPlaca = placa ? " (Placa: " + placa + ")" : "";
+        const msg = encodeURIComponent("Hola, VerifiCar Ecuador, revisé el Observatorio de Riesgos [" + corteSeleccionado + " / " + categoriaSeleccionadaId + "]" + refPlaca + " y quiero auditar una placa");
+        link.href = "https://wa.me/593992661432?text=" + msg;
+        link.textContent = placa ? `💬 Consultar placa ${placa} por WhatsApp →` : "💬 Consultar esta placa por WhatsApp →";
+    }
+
+    renderizarObservatorio();
+    </script>
+</body>
+</html>
