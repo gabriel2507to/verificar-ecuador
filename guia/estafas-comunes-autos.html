@@ -195,6 +195,11 @@
             <h2><i class="fa-solid fa-file-contract"></i> 3. Contratos de arras informales sin respaldo</h2>
             <p>Entregar anticipos elevados ("señas") mediante transferencias directas a cuentas de terceros o firmar documentos de compromiso hechos a mano sin validez notarial suele terminar en la desaparición del supuesto vendedor. Exige siempre garantías legales y verifica la identidad del receptor de los fondos.</p>
         </div>
+<div class="bloque-guia">
+    <h2><i class="fa-solid fa-gavel"></i> 4. Vehículos con deudas ocultas, coactivas o bloqueos</h2>
+    <p>Muchos vendedores ocultan multas acumuladas, procesos coactivos, prohibiciones de enajenar o matrícula/RTV pendiente de regularización para cerrar rápido la venta. Si no revisas el estado real de la placa antes de pagar, el costo del trámite o el bloqueo legal terminan recayendo sobre ti.</p>
+</div>
+        
         <a href="https://wa.me/593992661432?text=Hola%20VerifiCar%20Ecuador%2C%20le%C3%AD%20tu%20gu%C3%ADa%20sobre%20prevenci%C3%B3n%20de%20estafas%20y%20me%20gustar%C3%ADa%20verificar%20una%20placa.%20S%C3%A9%20que%20el%20reporte%20en%20PDF%20cuesta%20%245.00" target="_blank" class="btn-cta">
     <i class="fa-brands fa-whatsapp" style="margin-right: 8px; font-size: 1.2rem;"></i> ¿Desconfías de un negocio? VerifiCa la placa por $5.00
 </a>
@@ -211,6 +216,24 @@
                 en Cuenca, Ecuador. Queda prohibida su reproducción sin atribución de origen.
             </p>
         </div>
+
+<!-- Conexión interna hacia Transferencia, Minuta y Calculadora -->
+<div style="margin: 25px 0; padding: 20px 22px; background: #ffffff; border-radius: 15px; border: 1px solid #dbeafe; border-left: 5px solid #f59e0b; box-shadow: 0 4px 10px rgba(29, 64, 153, 0.05);">
+    <h3 style="margin: 0 0 8px 0; color: #1d4099; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;">
+        <i class="fa-solid fa-file-shield" style="color: #d97706;"></i> Evita caer en estas trampas antes de firmar o pagar
+    </h3>
+    <p style="margin: 0 0 8px 0; color: #333; font-size: 0.92rem; text-align: justify;">
+        Revisa cómo hacer bien el traspaso en nuestra
+        <a href="transferencia-dominio-vehicular-ecuador.html" style="color: #1d4099; font-weight: 700; text-decoration: underline;">Guía Paso a Paso para la Transferencia de Dominio</a>
+        y qué revisar en el contrato en la
+        <a href="minuta-compraventa" style="color: #1d4099; font-weight: 700; text-decoration: underline;">Guía de Minuta de Compraventa y Gravámenes Ocultos</a>.
+    </p>
+    <p style="margin: 0; color: #475569; font-size: 0.88rem; text-align: left;">
+        También puedes calcular costos y trámites en nuestra
+        <a href="costo-tramites.html" style="color: #1d4099; font-weight: 600; text-decoration: underline;">Calculadora de Costos y Trámites Vehiculares</a>.
+    </p>
+</div>
+        
 
         <div style="margin-top: 30px; text-align: center;">
             <a href="index5.html" style="color: var(--primary-blue); font-weight: 600; text-decoration: none;"><i class="fa-solid fa-arrow-left"></i> Volver a Artículos y Guías</a>
@@ -286,9 +309,9 @@
         const placa = document.getElementById("placa-estafas").value.trim().toUpperCase();
         const link = document.getElementById("link-wa-estafas");
         const refPlaca = placa ? " (Placa: " + placa + ")" : "";
-        const msg = encodeURIComponent("Hola, VerifiCar Ecuador, revisé la señal '" + ganchoActualEstafa + "' en la guía de estafas comunes" + refPlaca + " y quiero verificar una placa");
+        const msg = encodeURIComponent("Hola, VerifiCar Ecuador, revisé la señal '" + ganchoActualEstafa + "' en la guía de estafas comunes" + refPlaca + " y quiero verificar una placa. Sé que el reporte en PDF cuesta $5.00");
         link.href = "https://wa.me/593992661432?text=" + msg;
-        link.textContent = placa ? `Auditar placa ${placa} por WhatsApp →` : "VerifiCar esta placa por WhatsApp →";
+        link.textContent = placa ? `Auditar placa ${placa} por WhatsApp →` : "VerifiCar esta placa por $5.00 →";
     }
 
     renderizarContrasteEstafa();
