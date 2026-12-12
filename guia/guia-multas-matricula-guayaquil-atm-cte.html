@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multas y Matrícula en Guayaquil (ATM y CTE 2026) | VerifiCar Ecuador</title>
-    <meta name="description" content="Guía práctica sobre multas ATM en Guayaquil, citaciones CTE en carreteras estatales, sincronización de pagos y bloqueos al comprar o transferir un vehículo.">
+    <title>Multas, Bloqueo CTE y Citaciones ATM en Guayaquil (2026) | VerifiCar Ecuador</title>
+    <meta name="description" content="Guía práctica sobre multas y sustitución en ATM Guayaquil, bloqueo vehicular CTE y consulta por placa, sincronización de pagos y trámites al comprar o transferir.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <style>
         :root {
@@ -82,11 +82,14 @@
         }
         .pestanas-clausula {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 8px;
             margin-bottom: 12px;
         }
-        @media (max-width: 540px) {
+        @media (max-width: 640px) {
+            .pestanas-clausula { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 420px) {
             .pestanas-clausula { grid-template-columns: 1fr; }
         }
         .btn-clausula-minuta {
@@ -164,7 +167,7 @@
         <!-- Header con Badges -->
         <div class="article-header">
             <span class="badge-tag">🌊 GUÍA LOCAL GUAYAQUIL — ATM Y CTE (2026)</span>
-            <h1>Multas y Matrícula en Guayaquil: Diferencias entre ATM, CTE y Vías Estatales</h1>
+            <h1>Multas, Bloqueo CTE y Citaciones ATM en Guayaquil: Qué Revisar Antes de Matricular o Comprar</h1>
 
             <!-- Destacado de Servicio Independiente -->
             <div style="background-color: #eef2ff; border-left: 4px solid #1d4099; padding: 10px 14px; margin: 15px 0; border-radius: 0 6px 6px 0; text-align: left;">
@@ -177,7 +180,7 @@
                 VerifiCar | Ecuador  "Datos que precisan, resultados que aceleran."
             </p>
             <div class="reading-time">
-                <i class="fa-regular fa-clock"></i> Lectura técnica: 4 minutos | <i class="fa-solid fa-location-dot"></i> Guayaquil, Ecuador
+                <i class="fa-regular fa-clock"></i> Lectura técnica: 5 minutos | <i class="fa-solid fa-location-dot"></i> Guayaquil, Ecuador
             </div>
         </div>
 
@@ -194,9 +197,10 @@
                 </div>
 
                 <div class="pestanas-clausula">
-                    <button type="button" class="btn-clausula-minuta activa" onclick="seleccionarPuntoMinuta('atm_cte', this)">🚦 ATM vs. CTE y vías</button>
-                    <button type="button" class="btn-clausula-minuta" onclick="seleccionarPuntoMinuta('pagos', this)">💳 Pagos recientes y saldos</button>
-                    <button type="button" class="btn-clausula-minuta" onclick="seleccionarPuntoMinuta('placa_cedula', this)">🪪 Placa vs. cédula</button>
+                    <button type="button" class="btn-clausula-minuta activa" onclick="seleccionarPuntoMinuta('atm_cte', this)">🚦 ATM vs. CTE</button>
+                    <button type="button" class="btn-clausula-minuta" onclick="seleccionarPuntoMinuta('bloqueo_cte', this)">🚫 Bloqueo CTE / placa</button>
+                    <button type="button" class="btn-clausula-minuta" onclick="seleccionarPuntoMinuta('sustitucion_atm', this)">🎓 Citación y canje ATM</button>
+                    <button type="button" class="btn-clausula-minuta" onclick="seleccionarPuntoMinuta('pagos', this)">💳 Pagos y saldos</button>
                 </div>
 
                 <div id="detalle-clausula-minuta" class="detalle-clausula-box"></div>
@@ -211,9 +215,23 @@
             </div>
         </div>
 
-        <!-- Bloque 2 -->
+        <!-- Bloque 2: Bloqueo CTE y consulta por placa -->
         <div class="bloque-guia">
-            <h2><i class="fa-solid fa-triangle-exclamation"></i> 2. Pagos recientes, tiempos de reflejo y bloqueo en trámites</h2>
+            <h2><i class="fa-solid fa-ban"></i> 2. Bloqueo CTE y qué implica revisar por placa</h2>
+            <p>Cuando en una consulta por placa aparece un <strong>bloqueo vehicular</strong> vinculado al registro o consulta en la <strong>CTE</strong> (y su respaldo en la base nacional de la ANT), significa que el automotor tiene una restricción activa que puede frenar procesos de matriculación o transferencia de dominio hasta que se aclare o levante conforme a la causa.</p>
+            <p>En la práctica, un bloqueo o restricción asociada a la placa puede responder a motivos como transferencias de dominio incompletas, gravámenes o medidas cautelares, retenciones o procesos de baja/denuncia. Consultar por <strong>CTE placa</strong> te da una señal temprana, pero para comprar con seguridad debes contrastar el estado completo del vehículo, sus deudas y cualquier gravamen antes de entregar dinero.</p>
+        </div>
+
+        <!-- Bloque 3: Citaciones ATM y sustitución de multas -->
+        <div class="bloque-guia">
+            <h2><i class="fa-solid fa-file-invoice-dollar"></i> 3. Citaciones ATM y sustitución de multas en Guayaquil</h2>
+            <p>Ante una <strong>citación de la ATM</strong> en Guayaquil, conviene revisar primero qué tipo de infracción es (si proviene de ordenanza municipal o normativa de tránsito), su fecha de notificación y el estado en el portal institucional de la ATM.</p>
+            <p>En ciertos casos contemplados por la normativa y ordenanzas de Guayaquil, existen opciones de descuento por pronto pago o <strong>sustitución/canje de multas</strong> (por ejemplo, mediante capacitación vial, videos y evaluación en la plataforma de la ATM o labores según corresponda), sujetas a límites anuales, tipo de infracción y habilitación en el sistema. Si vas a comprar un vehículo con citaciones pendientes, no des por sentado que se pueden sustituir o rebajar: exige el estado actualizado y acuerda por escrito quién asume o regulariza cada valor antes del traspaso.</p>
+        </div>
+
+        <!-- Bloque 4 -->
+        <div class="bloque-guia">
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> 4. Pagos recientes, tiempos de reflejo y bloqueo en trámites</h2>
             <p>Cuando un vendedor asegura que "ya pagó la multa" justo antes de vender el carro, hay que tener cuidado: los pagos realizados en banca, ventanillas o plataformas externas pueden tomar horas o días en actualizarse y reflejarse en los sistemas de consulta y matriculación.</p>
             <p>Si el valor aún figura pendiente o existe una medida cautelar/coactiva asociada al vehículo, el trámite de matrícula o transferencia puede frenarse. Además, el pago de una multa no borra de forma automática las consecuencias legales o administrativas de infracciones graves ni reemplaza el traspaso formal dentro del plazo legal.</p>
 
@@ -226,9 +244,9 @@
             </div>
         </div>
 
-        <!-- Bloque 3 -->
+        <!-- Bloque 5 -->
         <div class="bloque-guia">
-            <h2><i class="fa-solid fa-magnifying-glass-dollar"></i> 3. Lo que más suele pasar inadvertido en autos de Guayaquil</h2>
+            <h2><i class="fa-solid fa-magnifying-glass-dollar"></i> 5. Lo que más suele pasar inadvertido en autos de Guayaquil</h2>
             <p>En la revisión preventiva de vehículos con historial en Guayaquil o rutas de la Costa, conviene poner atención a tres puntos frecuentes:</p>
             <p>🛣️ • <strong>Multas en ejes estatales o cantones cercanos:</strong> Citaciones generadas fuera del perímetro urbano inmediato que aparecen al cruzar la placa en CTE o ANT.<br>
             📋 • <strong>Matriculación y valores pendientes:</strong> Atrasos de matrícula o valores no cancelados que impiden avanzar con el proceso vehicular hasta regularizarlos.<br>
@@ -239,9 +257,19 @@
         <div style="margin: 40px 0; background: #ffffff; padding: 30px; border-radius: 15px; border: 1px solid #e0e0e0; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
             <div style="text-align: center; margin-bottom: 25px;">
                 <i class="fa-solid fa-shield-halved" style="font-size: 45px; color: #1d4099; margin-bottom: 10px;"></i>
-                <h3 style="color: #1d4099; margin: 0;">Preguntas Frecuentes sobre Multas y Trámites en Guayaquil</h3>
+                <h3 style="color: #1d4099; margin: 0;">Preguntas Frecuentes sobre Multas, Bloqueo CTE y ATM</h3>
             </div>
             
+            <div style="margin-bottom: 20px;">
+                <strong style="color: #1d4099;">¿Qué significa si al consultar CTE placa aparece un bloqueo vehicular?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Indica que el vehículo tiene una restricción o bloqueo registrado que puede impedir avanzar con la matrícula o la transferencia de dominio hasta verificar su origen y tramitar el desbloqueo correspondiente ante la autoridad competente.</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <strong style="color: #1d4099;">¿Todas las citaciones de la ATM en Guayaquil se pueden sustituir?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">No todas. La sustitución o canje aplica únicamente a infracciones y condiciones permitidas por la normativa y ordenanzas vigentes en Guayaquil, dentro de los plazos y límites establecidos y según lo que habilite el sistema oficial de la ATM.</p>
+            </div>
+
             <div style="margin-bottom: 20px;">
                 <strong style="color: #1d4099;">¿Cuál es la diferencia entre revisar por placa y por cédula?</strong>
                 <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Consultar por placa muestra las citaciones y deudas vinculadas al vehículo (sin importar quién lo manejaba), mientras que consultar por cédula muestra las infracciones asociadas al conductor y los puntos de licencia. Para comprar o matricular un auto, el foco principal es la placa.</p>
@@ -253,18 +281,18 @@
             </div>
 
             <div>
-    <strong style="color: #1d4099;">¿Cómo evitar sorpresas al comprar un vehículo con historial en Guayaquil?</strong>
-    <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Puedes verificar por tu cuenta en los registros públicos institucionales (ANT, SRI, ATM/CTE y Función Judicial) antes de firmar la minuta o realizar pagos definitivos. Si no quieres consultar uno por uno sin tener claro qué significa cada dato, <a href="https://verificarecuador.com/" target="_blank" style="color: #1d4099; text-decoration: none; font-weight: 600;">VerifiCar Ecuador</a> revisa el historial de la placa y te entrega un desglose unificado y claro para que entiendas deudas, multas o bloqueos a tiempo.</p>
-</div>
+                <strong style="color: #1d4099;">¿Cómo evitar sorpresas al comprar un vehículo con historial en Guayaquil?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Puedes verificar por tu cuenta en los registros públicos institucionales (ANT, SRI, ATM/CTE y Función Judicial) antes de firmar la minuta o realizar pagos definitivos. Si no quieres consultar uno por uno sin tener claro qué significa cada dato, <a href="https://verificarecuador.com/" target="_blank" style="color: #1d4099; text-decoration: none; font-weight: 600;">VerifiCar Ecuador</a> revisa el historial de la placa y te entrega un desglose unificado y claro para que entiendas deudas, multas o bloqueos a tiempo.</p>
+            </div>
         </div>
 
         <!-- Botón CTA -->
         <a href="https://wa.me/593992661432?text=Hola%20VerifiCar%20Ecuador%2C%20le%C3%AD%20tu%20gu%C3%ADa%20sobre%20Guayaquil%20(ATM%20y%20CTE)%20y%20me%20gustar%C3%ADa%20verificar%20una%20placa.%20S%C3%A9%20que%20el%20reporte%20en%20PDF%20cuesta%20%245.00" target="_blank" class="btn-cta">
-    <i class="fa-brands fa-whatsapp" style="margin-right: 8px; font-size: 1.2rem;"></i> ¿Vas a comprar o matricular en Guayaquil? VerifiCa la placa por $5.00
-</a>
+            <i class="fa-brands fa-whatsapp" style="margin-right: 8px; font-size: 1.2rem;"></i> ¿Vas a comprar o matricular en Guayaquil? VerifiCa la placa por $5.00
+        </a>
         <p style="margin: 8px 0 0 0; color: #1d4099; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.02em; text-align: center;">
-                VerifiCar | Ecuador  "Datos que precisan, resultados que aceleran."
-            </p>
+            VerifiCar | Ecuador  "Datos que precisan, resultados que aceleran."
+        </p>
         
         <!-- Firma de Autor o Nota de Edición -->
         <div style="margin: 25px 0 30px 0; padding: 15px; background: #f8fafc; border-left: 4px solid #1d4099; border-radius: 0 8px 8px 0; font-size: 0.85em; color: #64748b;">
@@ -276,24 +304,22 @@
             </p>
         </div>
 
-<!-- Conexión interna: Calculadora de Costos y Calendario para Guayaquil (ATM / CTE) -->
-<div style="margin: 25px 0; padding: 20px 22px; background: #ffffff; border-radius: 15px; border: 1px solid #dbeafe; border-left: 5px solid #f59e0b; box-shadow: 0 4px 10px rgba(29, 64, 153, 0.05);">
-    <h3 style="margin: 0 0 8px 0; color: #1d4099; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;">
-        <i class="fa-solid fa-calculator" style="color: #d97706;"></i> ¿Tiene multas ATM/CTE o matrícula vencida? Calcula tu margen antes de pagar
-    </h3>
-    <p style="margin: 0 0 8px 0; color: #333; font-size: 0.92rem; text-align: justify;">
-        Antes de cerrar el trato o asumir valores pendientes de tránsito y matrícula, estima cuánto reservar para impuestos, notaría y posibles recargos en nuestra
-        <a href="costo-tramites.html" style="color: #1d4099; font-weight: 700; text-decoration: underline;">Calculadora de Costos y Trámites Vehiculares</a>.
-    </p>
-    <p style="margin: 0; color: #475569; font-size: 0.88rem; text-align: left;">
-        Si el vehículo está fuera de turno o rezagado, revisa fechas y recargos en el
-        <a href="calendario-matriculacion.html" style="color: #1d4099; font-weight: 600; text-decoration: underline;">Calendario de Matriculación Vehicular</a>
-        o verifica posibles gravámenes en
-        <a href="reserva-de-dominio.html" style="color: #1d4099; font-weight: 600; text-decoration: underline;">Reserva de Dominio y Prenda Comercial</a>.
-    </p>
-</div>
-
-
+        <!-- Conexión interna: Calculadora de Costos y Calendario para Guayaquil (ATM / CTE) -->
+        <div style="margin: 25px 0; padding: 20px 22px; background: #ffffff; border-radius: 15px; border: 1px solid #dbeafe; border-left: 5px solid #f59e0b; box-shadow: 0 4px 10px rgba(29, 64, 153, 0.05);">
+            <h3 style="margin: 0 0 8px 0; color: #1d4099; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-calculator" style="color: #d97706;"></i> ¿Tiene multas ATM/CTE o matrícula vencida? Calcula tu margen antes de pagar
+            </h3>
+            <p style="margin: 0 0 8px 0; color: #333; font-size: 0.92rem; text-align: justify;">
+                Antes de cerrar el trato o asumir valores pendientes de tránsito y matrícula, estima cuánto reservar para impuestos, notaría y posibles recargos en nuestra
+                <a href="costo-tramites.html" style="color: #1d4099; font-weight: 700; text-decoration: underline;">Calculadora de Costos y Trámites Vehiculares</a>.
+            </p>
+            <p style="margin: 0; color: #475569; font-size: 0.88rem; text-align: left;">
+                Si el vehículo está fuera de turno o rezagado, revisa fechas y recargos en el
+                <a href="calendario-matriculacion.html" style="color: #1d4099; font-weight: 600; text-decoration: underline;">Calendario de Matriculación Vehicular</a>
+                o verifica posibles gravámenes en
+                <a href="reserva-de-dominio.html" style="color: #1d4099; font-weight: 600; text-decoration: underline;">Reserva de Dominio y Prenda Comercial</a>.
+            </p>
+        </div>
         
         <div style="margin-top: 30px; text-align: center;">
             <a href="index5.html" style="color: var(--primary-blue); font-weight: 600; text-decoration: none;">
@@ -326,7 +352,7 @@
         </div>
     </footer>
 
- <!-- Botón Flotante WhatsApp -->
+    <!-- Botón Flotante WhatsApp -->
     <a href="https://wa.me/593992661432?text=Hola%20VerifiCar%20Ecuador%2C%20me%20gustar%C3%ADa%20verificar%20una%20placa.%20S%C3%A9%20que%20el%20reporte%20en%20PDF%20cuesta%20%245.00" 
        target="_blank" 
        style="position: fixed; bottom: 20px; right: 20px; background-color: #25D366; color: white; padding: 12px 18px; border-radius: 30px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 1000; font-family: sans-serif; font-size: 14px; display: flex; align-items: center; gap: 8px;">
@@ -342,13 +368,17 @@
             titulo: "Diferencia entre ATM y CTE / vías estatales",
             texto: "Las citaciones locales de Guayaquil pasan por la ATM, mientras que las vías estatales o cantones sin agencia municipal propia corresponden a CTE/ANT; conviene revisar todo el historial antes de comprar."
         },
+        bloqueo_cte: {
+            titulo: "Bloqueo CTE y consulta por placa",
+            texto: "Un bloqueo vehicular vinculado a la consulta por placa en CTE/ANT alerta sobre restricciones que pueden trabar la matrícula o el traspaso (como transferencias incompletas, gravámenes o medidas cautelares) hasta regularizarlo."
+        },
+        sustitucion_atm: {
+            titulo: "Citaciones ATM y sustitución de multas",
+            texto: "En Guayaquil, ciertas infracciones contempladas en normativa y ordenanzas pueden acceder a descuentos o sustitución/canje mediante cursos o pruebas en los canales oficiales de la ATM, según plazos, límites y habilitación del sistema."
+        },
         pagos: {
             titulo: "Pagos recientes y actualización en sistema",
             texto: "Aunque el vendedor haya pagado una multa en banca o ventanilla, la actualización en el sistema puede demorar; verifica el estado real y guarda el comprobante."
-        },
-        placa_cedula: {
-            titulo: "Multas por placa vs. multas por cédula",
-            texto: "La placa reúne las citaciones del vehículo y la cédula reúne las del conductor; al comprar o matricular, revisa la placa y cualquier restricción o gravamen vinculado."
         }
     };
 
