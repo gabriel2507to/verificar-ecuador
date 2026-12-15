@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es-EC">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditoría Vehicular en Cuenca (EMOV EP) y Cruce entre Cantones | VerifiCar Ecuador</title>
+    <meta name="description" content="Cómo revisar multas locales en Cuenca (EMOV EP), por qué una deuda o fotorradar en otro cantón bloquea la matriculación y cómo detectar coactivas antes de comprar un auto usado en Ecuador.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1d4099;
+            --accent-gold: #f59e0b;
+            --text-dark: #1a1a1a;
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; margin: 0; padding: 0; color: var(--text-dark); background-color: var(--bg-light); line-height: 1.6; }
+
+        /* Menú */
+        nav { display: flex; justify-content: center; align-items: center; padding: 15px 20px; background: var(--white); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .logo img { height: 45px; width: auto; display: block; }
+
+        /* Contenedor Guía */
+        .container { max-width: 720px; margin: 40px auto; padding: 0 20px; }
+
+        /* Header del artículo */
+        .article-header { text-align: center; margin-bottom: 35px; }
+        .badge-tag { display: inline-block; background: #e0e7ff; color: var(--primary-blue); font-size: 0.85rem; font-weight: 700; padding: 6px 14px; border-radius: 20px; margin-bottom: 12px; }
+        h1 { color: var(--primary-blue); margin: 0 0 10px 0; font-size: 1.8rem; line-height: 1.3; }
+        .reading-time { font-size: 0.85rem; color: #666; }
+
+        /* Bloques */
+        .bloque-guia {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--primary-blue);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+        h2 { color: var(--primary-blue); margin-top: 0; font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
+        p { text-align: justify; text-justify: inter-word; margin: 10px 0; color: #333; }
+        ul, ol { margin: 10px 0 14px 0; padding-left: 22px; color: #333; }
+        li { margin-bottom: 8px; }
+
+        /* Caja Alerta PRO */
+        .caja-alerta {
+            background: #fffbe2;
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        .caja-alerta i { font-size: 1.5rem; color: #d97706; margin-top: 2px; }
+
+        /* Selector rápido de cantón / entidad */
+        .selector-canton {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 18px;
+            margin-top: 18px;
+        }
+        .selector-canton label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+        .selector-canton select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #1a1a1a;
+            font-size: 0.95rem;
+        }
+        .btn-consultar-canton {
+            margin-top: 12px;
+            background: var(--primary-blue);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .resultado-canton {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            font-size: 0.92rem;
+            color: #1e293b;
+        }
+        .link-auditoria-mini {
+            display: inline-block;
+            margin-top: 8px;
+            color: #15803d;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-cta {
+            display: block; text-align: center; background: var(--primary-blue);
+            color: white; padding: 18px; border-radius: 12px;
+            text-decoration: none; font-weight: bold; margin-top: 35px;
+            box-shadow: 0 4px 12px rgba(29, 64, 153, 0.25);
+            transition: transform 0.2s;
+        }
+        .btn-cta:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><a href="index5.html"><img src="../img/verifiCarlogo.png" alt="VerifiCar Logo"></a></div>
+    </nav>
+
+    <section class="container">
+
+        <!-- Header con Badges -->
+        <div class="article-header">
+            <span class="badge-tag">🏙️ GUÍA HIPER-LOCAL • CUENCA Y CANTONES</span>
+            <h1>Auditoría Vehicular en Cuenca (EMOV EP): Multas Locales, Cruce entre Cantones y Coactivas</h1>
+
+            <!-- Destacado de Servicio Independiente -->
+            <div style="background-color: #eef2ff; border-left: 4px solid #1d4099; padding: 10px 14px; margin: 15px 0; border-radius: 0 6px 6px 0; text-align: left;">
+                <p style="margin: 0; color: #1e293b; font-size: 0.9rem; line-height: 1.4;">
+                    🔒 <strong style="color: #1d4099;">Servicio de auditoría privada e independiente:</strong> Cruzamos información oficial (ANT, SRI, GADs como EMOV EP y Función Judicial) antes de que entregues tu dinero.
+                </p>
+            </div>
+            <p style="margin: 8px 0 0 0; color: #1d4099; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.02em; text-align: center;">
+                VerifiCar | Ecuador  "Datos que precisan, resultados que aceleran."
+            </p>
+            <div class="reading-time">
+                <i class="fa-regular fa-clock"></i> Lectura técnica: 4 minutos | <i class="fa-solid fa-location-dot"></i> Cuenca, Azuay — Ecuador
+            </div>
+        </div>
+
+        <!-- Bloque 1 -->
+        <div class="bloque-guia">
+            <h2><i class="fa-solid fa-building-columns"></i> 1. Qué se Verifica y Qué Suele Trabar el Trámite en Cuenca (EMOV EP)</h2>
+            <p>En Cuenca, <strong>EMOV EP</strong> gestiona controles de tránsito, movilidad, estacionamiento, fotorradares y procesos operativos vinculados al ordenamiento y matriculación vehicular dentro del cantón. Al verificar un vehículo con historial en Cuenca, una revisión superficial no siempre muestra el panorama completo.</p>
+            <ul>
+                <li><strong>Infracciones y controles locales:</strong> Multas o citaciones registradas en el ámbito municipal/local (radares cantonales o estacionamiento tarifado SERT) que deben estar saldadas o aclaradas antes de avanzar sin contratiempos.</li>
+                <li><strong>Tasas, revisión técnica y requisitos cantonales:</strong> Cumplimiento de revisiones, pagos o validaciones vinculadas al cantón donde se realiza la gestión.</li>
+                <li><strong>Tiempo de actualización de pagos:</strong> Cuando el vendedor paga una multa o tasa justo antes de cerrar el trato, la sincronización entre sistemas puede demorar. Verificar el estado real antes de entregar el dinero evita que el trámite quede congelado.</li>
+            </ul>
+        </div>
+
+        <!-- Bloque 2 -->
+        <div class="bloque-guia">
+            <h2><i class="fa-solid fa-arrows-left-right"></i> 2. El Choque al Cambiar de Cantón: Asimetría ANT vs. GADs</h2>
+            <p>En Ecuador existe una diferencia operativa entre el registro nacional de la <strong>ANT</strong> y los sistemas o rubros gestionados por los GADs con competencia de tránsito como <strong>EMOV EP</strong> (Cuenca), <strong>AMT</strong> (Quito), <strong>ATM</strong> (Guayaquil), <strong>MOVIDELNOR</strong> o <strong>COMSECA</strong> (Ambato).</p>
+            <p>Creer que <em>"si matriculo o transfiero en otro cantón, lo de Cuenca o de otra ciudad ya no importa"</em> es uno de los errores más costosos al comprar un auto usado:</p>
+            <ul>
+                <li><strong>La deuda sigue pegada al vehículo o al trámite:</strong> Una multa por fotorradar, citación municipal o rubro pendiente no desaparece por cambiar de cantón y puede bloquear la matriculación o transferencia en otra ciudad.</li>
+                <li><strong>El "efecto sorpresa" en ventanilla:</strong> Muchos compradores descubren el bloqueo recién cuando ya entregaron dinero o firmaron documentos y el sistema exige regularizar valores previos.</li>
+                <li><strong>Diferencia entre vehículo y titular:</strong> Hay que distinguir los rubros o bloqueos vinculados directamente a la placa/vehículo frente a obligaciones o procesos asociados al historial del vendedor.</li>
+            </ul>
+
+            <!-- Selector rápido de cruce cantonal -->
+            <div class="selector-canton">
+                <label for="canton-origen">Selecciona el cantón o entidad de origen del historial vehicular</label>
+                <select id="canton-origen">
+                    <option value="Cuenca — EMOV EP">Cuenca — EMOV EP (Azuay)</option>
+                    <option value="Quito — AMT">Quito — AMT (Pichincha)</option>
+                    <option value="Guayaquil — ATM">Guayaquil — ATM (Guayas)</option>
+                    <option value="Ambato — COMSECA">Ambato — COMSECA (Tungurahua)</option>
+                    <option value="Norte — MOVIDELNOR">Norte — MOVIDELNOR (Imbabura / Carchi)</option>
+                    <option value="Otro cantón / GAD municipal">Otro cantón / GAD municipal (Azogues, Loja, Machala, Riobamba, etc.)</option>
+                </select>
+                <button type="button" class="btn-consultar-canton" onclick="evaluarCruceCantonal()">VerifiCar riesgo de cruce cantonal</button>
+                <div id="salida-cruce-canton" class="resultado-canton">
+                    Elige el cantón o entidad de origen para ver qué verificar antes de matricular o transferir en otro cantón.
+                </div>
+            </div>
+
+            <!-- Caja Alerta PRO -->
+            <div class="caja-alerta">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <div style="font-size: 0.9rem; color: #78350f;">
+                    <strong>Alerta de Coactivas:</strong> Cuando una multa u obligación administrativa impaga pasa a cobro coactivo, el problema deja de ser un simple trámite pendiente y puede convertirse en un proceso de ejecución con medidas o restricciones que complican el negocio si se detectan tarde.
+                </div>
+            </div>
+        </div>
+
+        <!-- Bloque 3 -->
+        <div class="bloque-guia">
+            <h2><i class="fa-solid fa-scale-balanced"></i> 3. Por Qué las Coactivas Municipales Pasan Desapercibidas</h2>
+            <p>Cuando una obligación pública no se cancela a tiempo, la entidad competente puede iniciar un <strong>procedimiento coactivo</strong> para el cobro forzado. Para el comprador promedio, este riesgo suele ser invisible por tres motivos:</p>
+            <ul>
+                <li><strong>Revisión incompleta:</strong> Quien compra por impulso suele mirar solo un dato suelto o confiar en la palabra del vendedor, sin verificar si existen procesos coactivos o restricciones asociadas.</li>
+                <li><strong>Notificaciones desactualizadas:</strong> Si el vendedor cambió de dirección o no revisó notificaciones, puede alegar desconocimiento, pero el bloqueo o la medida igual entorpecen la operación.</li>
+                <li><strong>Resolver después cuesta más:</strong> Pelear una coactiva, esperar levantamientos o sanear rubros <em>después</em> de entregar el dinero consume tiempo y recursos que no estaban previstos.</li>
+            </ul>
+        </div>
+
+        <!-- Preguntas Frecuentes Nivel Pro -->
+        <div style="margin: 40px 0; background: #ffffff; padding: 30px; border-radius: 15px; border: 1px solid #e0e0e0; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+            <div style="text-align: center; margin-bottom: 25px;">
+                <i class="fa-solid fa-shield-halved" style="font-size: 45px; color: #1d4099; margin-bottom: 10px;"></i>
+                <h3 style="color: #1d4099; margin: 0;">Lo que pocos te cuentan sobre Multas Locales y Cruce Cantonal</h3>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <strong style="color: #1d4099;">¿Si compro un carro con placa de Cuenca (EMOV EP) y vivo en otro cantón, se borran sus multas locales?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">No. Las multas y bloqueos asociados al historial o a la placa del vehículo siguen vinculadas al registro y pueden impedir que completes la matriculación o transferencia en el cantón destino hasta que estén regularizadas.</p>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <strong style="color: #1d4099;">¿Por qué no basta con mirar un solo reporte antes de ir a notaría?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Porque una sola fuente puede no mostrar todo el panorama operativo o legal del vehículo. Cruzar registros institucionales (ANT, SRI, GADs y Función Judicial) permite detectar bloqueos, multas municipales o procesos activos antes de comprometer tu dinero.</p>
+            </div>
+
+            <div>
+                <strong style="color: #1d4099;">¿Cómo verificar un vehículo antes de dar adelanto o firmar contrato?</strong>
+                <p style="margin: 5px 0; color: #1a1a1a; font-size: 0.95em; text-align: justify;">Puedes verificar por tu cuenta en los portales oficiales del SRI, la ANT, el GAD o entidad de tránsito correspondiente (como EMOV EP) y la Función Judicial antes de firmar la minuta o hacer el traspaso. Si no quieres consultar uno por uno sin tener claro qué significa cada dato o cruce entre cantones, <a href="https://verificarecuador.com/" target="_blank" style="color: #1d4099; text-decoration: none; font-weight: 600;">VerifiCar Ecuador</a> revisa la placa y te entrega un desglose unificado y claro para que detectes multas locales, coactivas o bloqueos a tiempo.</p>
+            </div>
+        </div>
+
+        <!-- Botón CTA -->
+        <a href="https://wa.me/593992661432?text=Hola%20VerifiCar%20Ecuador%2C%20le%C3%AD%20tu%20gu%C3%ADa%20sobre%20Cuenca%20(EMOV%20EP)%20y%20cruce%20entre%20cantones%20y%20quiero%20auditar%20una%20placa.%20S%C3%A9%20que%20el%20reporte%20en%20PDF%20cuesta%20%245.00" target="_blank" class="btn-cta">
+            <i class="fa-brands fa-whatsapp" style="margin-right: 8px; font-size: 1.2rem;"></i> ¿Vas a comprar o transferir? VerifiCa la placa por $5.00
+        </a>
+        <p style="margin: 8px 0 0 0; color: #1d4099; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.02em; text-align: center;">
+            VerifiCar | Ecuador  "Datos que precisan, resultados que aceleran."
+        </p>
+
+        <!-- Firma de Autor / Nota Técnica -->
+        <div style="margin: 25px 0 30px 0; padding: 15px; background: #f8fafc; border-left: 4px solid #1d4099; border-radius: 0 8px 8px 0; font-size: 0.85em; color: #64748b;">
+            <p style="margin: 0; text-align: left;">
+                <i class="fa-solid fa-pen-nib" style="color: #1d4099; margin-right: 5px;"></i>
+                <strong>Nota técnica:</strong> Artículo redactado y verificado por el equipo de análisis legal de
+                <a href="https://verificarecuador.com/" style="color: #1d4099; font-weight: bold; text-decoration: none;">VerifiCar Ecuador</a>
+                en Cuenca, Ecuador. Queda prohibida su reproducción sin atribución de origen.
+            </p>
+        </div>
+
+
+<!-- Conexión interna hacia Guías Relacionadas y Calculadora -->
+        <div style="margin: 25px 0; padding: 20px 22px; background: #ffffff; border-radius: 15px; border: 1px solid #dbeafe; border-left: 5px solid #f59e0b; box-shadow: 0 4px 10px rgba(29, 64, 153, 0.05);">
+            <h3 style="margin: 0 0 8px 0; color: #1d4099; font-size: 1.05rem; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-link" style="color: #d97706;"></i> Guías relacionadas y herramientas para tu trámite
+            </h3>
+            <p style="margin: 0 0 8px 0; color: #333; font-size: 0.92rem; text-align: justify;">
+                Si el historial del vehículo registra cobros coactivos, revisa a fondo cómo funcionan en nuestra guía sobre
+                <a href="coactivas.html" style="color: #1d4099; font-weight: 700; text-decoration: underline;">Coactivas Vehiculares y Bloqueos en Ecuador</a>, o calcula cuánto debes reservar para traspaso y notaría en la
+                <a href="costo-tramites.html" style="color: #1d4099; font-weight: 700; text-decoration: underline;">Calculadora de Costos y Trámites Vehiculares</a>.
+            </p>
+            <p style="margin: 0; color: #475569; font-size: 0.88rem; text-align: left;">
+                ¿El auto viene de otra ciudad? Revisa también el detalle local para
+                <a href="guia-multas-matricula-quito-amt.html" style="color: #1d4099; font-weight: 600; text-decoration: underline;">Quito (AMT)</a>,
+                <a href="guia-multas-matricula-guayaquil-atm-cte.html" style="color: #1d4099; font-weight: 600; text-decoration: underline;">Guayaquil (ATM / CTE)</a> o los pasos de la
+                <a href="guia-transferencia-dominio-vehicular-ecuador.html" style="color: #1d4099; font-weight: 600; text-decoration: underline;">Transferencia de Dominio en Ecuador</a>.
+            </p>
+        </div>
+
+
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="index5.html" style="color: var(--primary-blue); font-weight: 600; text-decoration: none;">
+                <i class="fa-solid fa-arrow-left"></i> Volver a Artículos y Guías
+            </a>
+        </div>
+    </section>
+
+    <footer style="width: 100%; padding: 50px 20px; color: #555; font-size: 0.95em; border-top: 3px solid #1d4099; margin-top: 60px; background-color: #f4f4f4; display: flex; flex-direction: column; align-items: center; text-align: center; box-sizing: border-box;">
+        <div style="width: 100%; max-width: 600px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <p style="margin: 0 0 10px 0; font-size: 1.2em; color: #1a1a1a; text-align: center; width: 100%;"><strong>VerifiCar | Ecuador</strong></p>
+            <p style="margin: 0 0 20px 0; text-align: center; width: 100%;">Reportes vehiculares confiables.</p>
+
+            <p style="margin: 10px 0; text-align: center; width: 100%;">¿Consultas? Escríbenos a: <br><a href="mailto:contacto@verificarecuador.com" style="color: #1d4099; font-weight: bold; text-decoration: none; font-size: 1.1em;">contacto@verificarecuador.com</a></p>
+
+            <p style="margin: 20px 0 10px 0; color: #777; line-height: 1.6; padding: 0 10px; text-align: center; width: 100%;"><i class="fa-solid fa-lock" style="margin-right: 8px;"></i>Protegemos tu privacidad: Toda la información proporcionada es confidencial.</p>
+
+            <!-- Texto de Protección Legal / Propiedad Intelectual -->
+            <p style="margin: 10px 0; font-size: 0.78em; color: #888; line-height: 1.4; padding: 0 10px; text-align: center; width: 100%;">
+                Todo el contenido, código, guías técnicas, artículos y estructura legal están protegidos bajo la Ley de Propiedad Intelectual del Ecuador. Queda prohibida la reproducción parcial o total, copia o extracción no autorizada de estos contenidos. El plagio o uso no autorizado en otros dominios será objeto de acciones legales ante el SENADI y denuncias de infracción de derechos de autor (DMCA / baja de dominio).
+            </p>
+
+            <div style="margin: 20px 0; display: flex; justify-content: center; width: 100%;">
+                <a href="https://www.facebook.com/VerifiCarEcuador/" title="Visítanos en Facebook" style="text-decoration: none; color: #1877F2; display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; background: #fff; border-radius: 50px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);"><i class="fa-brands fa-facebook" style="font-size: 1.5rem;"></i><span style="font-weight: bold; color: #1d4099;">VerifiCarEcuador</span></a>
+            </div>
+
+            <!-- Copyright y Ubicación -->
+            <p style="margin-top: 15px; font-size: 0.85em; color: #999; text-align: center; width: 100%;">&copy; 2026 VerifiCar Ecuador. Todos los derechos reservados.</p>
+            <p style="margin-top: 5px; font-size: 0.8em; color: #aaa; text-align: center; width: 100%;"><i class="fa-solid fa-location-dot" style="color: #e53e3e; margin-right: 4px;"></i> Operado desde Cuenca, Ecuador</p>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/593992661432?text=Hola%20VerifiCar%20Ecuador%2C%20me%20gustar%C3%ADa%20verificar%20una%20placa.%20S%C3%A9%20que%20el%20reporte%20en%20PDF%20cuesta%20%245.00"
+       target="_blank"
+       style="position: fixed; bottom: 20px; right: 20px; background-color: #25D366; color: white; padding: 12px 18px; border-radius: 30px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 1000; font-family: sans-serif; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+       <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.52-.075-.149-.67-1.612-.916-2.207-.242-.579-.487-.5-1.612-.5-.074 0-.148 0-.222 0-.223 0-.585.084-.891.417-.306.333-1.167 1.139-1.167 2.781 0 1.642 1.194 3.229 1.359 3.442.164.213 2.277 3.518 5.517 4.935.772.333 1.375.532 1.846.68.775.247 1.48.212 2.039.129.622-.093 1.916-.784 2.184-1.542.268-.758.268-1.408.185-1.542-.083-.133-.306-.213-.603-.362zM12 0C5.373 0 0 5.373 0 12c0 2.115.556 4.185 1.615 6L0 24l6.234-1.597C8.038 23.398 9.98 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.815c-1.745 0-3.456-.467-4.945-1.348l-.354-.21-3.674.937 1.01-3.582-.23-.374c-.97-1.58-1.482-3.408-1.482-5.264 0-5.594 4.555-10.149 10.149-10.149 5.595 0 10.15 4.555 10.15 10.149 0 5.594-4.555 10.149-10.15 10.149z"/>
+       </svg>
+       VerifiCar Placa
+    </a>
+
+    <script>
+    function evaluarCruceCantonal() {
+        const canton = document.getElementById("canton-origen").value;
+        const salida = document.getElementById("salida-cruce-canton");
+
+        const detalles = {
+            "Cuenca — EMOV EP": "En <strong>Cuenca (EMOV EP)</strong> verifica especialmente fotomultas de radares cantonales, infracciones por estacionamiento tarifado (SERT) y procesos coactivos municipales antes de transferir o matricular fuera de Azuay.",
+            "Quito — AMT": "En <strong>Quito (AMT)</strong> verifica infracciones por restricción vehicular (Pico y Placa), fotorradares metropolitanos y que el último proceso de RTV esté cerrado sin órdenes pendientes.",
+            "Guayaquil — ATM": "En <strong>Guayaquil (ATM)</strong> audita citaciones municipales, radares urbanos y tasas cantonales, ya que suelen frenar trámites en otros cantones hasta su cancelación y sincronización en sistema.",
+            "Ambato — COMSECA": "En <strong>Ambato (COMSECA)</strong> comprueba que no existan multas locales de tránsito o estacionamiento pendientes de sincronización con la base nacional de la ANT.",
+            "Norte — MOVIDELNOR": "En la mancomunidad <strong>MOVIDELNOR</strong> verifica citaciones emitidas en sus cantones miembros y el cierre efectivo de revisiones anteriores antes de trasladar el trámite.",
+            "Otro cantón / GAD municipal": "En <strong>GADs municipales</strong> con competencia de tránsito, verifica que no queden tasas locales, fotomultas cantonales ni trámites inconclusos de años previos."
+        };
+
+        const textoDetalle = detalles[canton] || "";
+        const enlaceWa = `https://wa.me/593992661432?text=${encodeURIComponent("Hola VerifiCar Ecuador, revisé la guía de cruce cantonal (" + canton + ") y quiero auditar una placa. Sé que el reporte en PDF cuesta $5.00")}`;
+
+        salida.innerHTML = `
+            <div>${textoDetalle}</div>
+            <a class="link-auditoria-mini" href="${enlaceWa}" target="_blank">Auditar historial y bloqueos de esta placa por $5.00 →</a>
+        `;
+    }
+    </script>
+
+</body>
+</html>
